@@ -1,0 +1,22 @@
+#ifndef OVERLAYS_BOSS_MOTION_H
+#define OVERLAYS_BOSS_MOTION_H
+
+#ifdef VERSION_pal
+#define BOSS_JUMP_SPEED 11.043f
+#define BOSS_WALK_SPEED 3.6f
+#define BOSS_ACCELERATION 0.24f
+#define BOSS_DAMPING 0.9403f
+#define BOSS_STOP_SPEED 0.12f
+#define BOSS_THROW_TIME 34
+#define BOSS_LAND_TIME 8
+#else
+#define BOSS_JUMP_SPEED 10.0f
+#define BOSS_WALK_SPEED 3.0f
+#define BOSS_ACCELERATION 0.2f
+#define BOSS_DAMPING 0.95f
+#define BOSS_STOP_SPEED 0.1f
+#define BOSS_THROW_TIME 40
+#define BOSS_LAND_TIME 10
+#endif
+
+#endif

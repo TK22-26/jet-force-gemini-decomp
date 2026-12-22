@@ -1,0 +1,6915 @@
+name: Jet Force Gemini (North America)
+sha1: 493ced9008dbe932d6e91179b68e8630cf23a023
+options:
+  basename: jfg.us
+  target_path: baseroms/baserom.us.z64
+  base_path: ../../
+  compiler: IDO
+  find_file_boundaries: True
+  header_encoding: ASCII
+  platform: n64
+  undefined_funcs_auto_path: ver/symbols/undefined_funcs_auto.us.txt
+  undefined_syms_auto_path: ver/symbols/undefined_syms_auto.us.txt
+  symbol_addrs_path:
+    - ver/symbols/symbol_addrs.us.txt
+    - ver/symbols/overlays.us.txt
+  symbol_name_format: $VRAM_$ROM
+  ld_script_path: ver/jfg.us.ld
+  asm_path: asm
+  src_path: src
+  build_path: build
+  asset_path: assets
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_function_alt_macro: alabel
+  asm_end_label: endlabel
+  asm_emit_size_directive: False
+  section_order: [".text", ".data", ".rodata", ".bss"]
+  migrate_rodata_to_functions: True
+  hasm_in_src_path: True
+  libultra_symbols: True
+  disassemble_all: True
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: boot
+    type: bin
+    start: 0x40
+
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x80000400
+    bss_size: 0x54E50
+    subsegments:
+      - [0x1000, hasm, hasm/entrypoint]
+      - [0x1050, c, audio_manager_1050] # audio in DKR
+      - [0x2610, c, audiomgr]
+      - [0x3430, c, audio_manager_36D0] # audio_spatial in DKR?
+      - [0x49B0, c, audio_manager_4C50]
+      - [0x53C0, c, objects]
+      - [0x12D50, c, track]
+      - [0x1DA10, hasm, hasm/ido/trackasm]
+      - [0x1E400, c, shadows]
+      - [0x21490, hasm, hasm/ido/shadow_bounds]
+      - [0x217C0, c, lights]
+      - [0x235E0, hasm, hasm/lights2]
+      - [0x245D0, c, camlight]
+      - [0x25A70, c, spranim]
+      - [0x291B0, c, explosion]
+      - [0x2BAA0, c, charControl]
+      - [0x3C470, c, models]
+      - [0x40100, c, boot]
+      - [0x40240, c, camera]
+      - [0x432D0, c, staticcamera]
+      - [0x43BE0, c, joy]
+      - [0x44350, c, level]
+      - [0x45750, c, main]
+      - [0x49700, hasm, hasm/ido/math_interrupts]
+      - [0x49760, c, math/math_transform]
+      - [0x49800, hasm, hasm/ido/math_core]
+      - [0x4A2B0, hasm, hasm/ido/math_vectors]
+      - [0x4A7A0, c, math/matrix_identity]
+      - [0x4A830, hasm, hasm/ido/math_angles]
+      - [auto, hasm, hasm/ido/math_data_tables]
+      - [0x4A9C0, hasm, hasm/math_matrix]
+      - [0x4AFD0, c, memory]
+      - [0x4BC70, c, saves]
+      - [0x4DED0, c, pi]
+      - [0x4E340, c, prnBorder]
+      - [0x4E610, c, rcpFast3d]
+      - [0x50300, c, sched]
+      - [0x51A90, c, segSetBase]
+      - [0x51AD0, c, squads]
+      - [0x533F0, c, runLink]
+      - [0x55130, hasm, hasm/ido/trapDanglingJump]
+      - [0x55310, c, gameVi]
+      - [0x560B0, c, textures]
+      - [0x58CC0, c, screen]
+      - [0x59060, c, menu]
+      - [0x5B700, c, weather]
+      - [0x5DA60, c, particles]
+      - [0x644E0, c, diprint]
+      - [0x668E0, c, diRcpTrace]
+      - [0x66B80, c, diRcp]
+      - [0x67780, c, diCpu]
+      - [0x69040, c, diCpuTraceCurrentStack]
+      - [0x69050, c, fx]
+      - [0x707F0, c, font]
+      - [0x72F30, c, ../libultra/src/io/pimgr]
+      - [0x730A0, c, rzip]
+      - [0x737F0, hasm, hasm/ido/inflate]
+      - [0x74270, c, subtitles]
+      - [0x74A70, c, ../libultra/src/io/leointerrupt]
+      - [0x74A80, hasm, hasm/ido/gen_anim_data]
+      - [0x75A50, hasm, hasm/conv_mult_matrix]
+      - [0x75C20, hasm, ../libultra/src/os/exceptasm]
+      - [0x765D0, c, ../libultra/src/os/createthread]
+      - [0x766C0, c, ../libultra/src/gu/perspective]
+      - [0x76840, hasm, hasm/ido/refractOutputAssembler]
+      - [0x76C20, c, anim]
+      - [0x7A7D0, c, hit]
+      - [0x84690, c, fmvInit]
+      - [0x846F0, c, ../libultra/src/flash/flashreinit]
+      - [0x84740, c, ../libultra/src/flash/flashinit]
+      - [0x84830, c, ../libultra/src/flash/flashreadstatus]
+      - [0x848C0, c, ../libultra/src/flash/flashreadid]
+      - [0x849E0, c, ../libultra/src/flash/flashallerase]
+      - [0x84AB0, c, ../libultra/src/flash/flashsectorerase]
+      - [0x84CE0, c, ../libultra/src/flash/flashreadarray]
+      - [0x84DA0, c, osBootRamTest]
+      - [0x84E00, c, gsSnd]
+      - [0x871A0, c, ../libultra/src/naudio/n_cspsetvol]
+      - [0x871F0, c, ../libultra/src/naudio/n_cspgettempo]
+      - [0x87240, c, ../libultra/src/naudio/n_csplayer]
+      - [0x8A460, c, ../libultra/src/naudio/n_cspsetchlvol]
+      - [0x8A4D0, c, ../libultra/src/naudio/n_cspsettempo]
+      - [0x8A560, c, ../libultra/src/naudio/n_cspsetpan]
+      - [0x8A5D0, c, ../libultra/src/naudio/n_cspgetstate]
+      - [0x8A5F0, c, ../libultra/src/naudio/n_csq]
+      - [0x8AFC0, c, ../libultra/src/naudio/n_cspsetseq]
+      - [0x8B010, c, ../libultra/src/naudio/n_cspplay]
+      - [0x8B050, c, ../libultra/src/naudio/n_cspstop]
+      - [0x8B090, c, ../libultra/src/naudio/n_cspmessage] # This may be a custom Rare file.
+      - [0x8B140, c, ../libultra/src/naudio/n_sl]
+      - [0x8B200, c, ../libultra/src/naudio/slHeap] # Bit weird, but it looks like this is a split of
+      - [0x8B2B0, c, ../libultra/src/naudio/sl] # these two files which are combined in later versions?
+      - [0x8B330, c, ../libultra/src/naudio/n_synthesizer]
+      - [0x8BE00, c, ../libultra/src/naudio/cents2ratio]
+      - [0x8BEA0, c, ../libultra/src/naudio/alsurround] # This may be a custom Rare file.
+      - [0x8C0B0, c, ../libultra/src/naudio/n_event]
+      - [0x8C710, c, ../libultra/src/naudio/n_synaddplayer]
+      - [0x8C860, c, ../libultra/src/naudio/n_synallocvoice]
+      - [0x8CB70, c, ../libultra/src/naudio/n_synsetvol]
+      - [0x8CC40, c, ../libultra/src/naudio/n_synstartvoiceparam]
+      - [0x8CD70, c, ../libultra/src/naudio/n_synsetpan]
+      - [0x8CE20, c, ../libultra/src/naudio/n_synsetpitch]
+      - [0x8CED0, c, ../libultra/src/naudio/n_synsetfxmix]
+      - [0x8CF80, c, ../libultra/src/naudio/n_synstopvoice]
+      - [0x8D020, c, ../libultra/src/naudio/n_synfreevoice]
+      - [0x8D100, c, ../libultra/src/naudio/n_alcspchan] # This may be a custom Rare file.
+      - [0x8D340, c, ../libultra/src/naudio/n_seqplayer]
+      - [0x8E4A0, c, ../libultra/src/naudio/n_alsynsetlpffreq] # This may be a custom Rare file.
+      - [0x8E550, c, ../libultra/src/naudio/n_alsynsetlpfgain] # This may be a custom Rare file.
+      - [0x8E600, c, ../libultra/src/naudio/n_drvrNew]
+      - [0x8F310, c, ../libultra/src/naudio/n_syngetfxref]
+      - [0x8F400, c, ../libultra/src/naudio/n_synsetfxparam]
+      - [0x8F500, c, ../libultra/src/naudio/n_alsynsetdistort]
+      - [0x8F5B0, c, ../libultra/src/naudio/n_cseq]
+      - [0x8F690, c, ../libultra/src/naudio/n_syndelete]
+      - [0x8F6B0, c, ../libultra/src/naudio/n_synallocfx]
+      - [0x8F740, c, ../libultra/src/naudio/n_reverb]
+      - [0x90D50, c, ../libultra/src/naudio/n_save]
+      - [0x90DF0, c, ../libultra/src/naudio/n_env]
+      - [0x91DE0, c, ../libultra/src/naudio/n_cspsendmidi]
+      - [0x91E60, c, ../libultra/src/naudio/n_synsetpriority]
+      - [0x91E80, c, math/math_atan]
+      - [0x92080, c, ../libultra/src/naudio/n_auxbus]
+      - [0x92570, c, ../libultra/src/naudio/n_mainbus]
+      - [0x928E0, c, ../libultra/src/naudio/n_load]
+      - [0x93430, c, ../libultra/src/naudio/n_resample2] # This may be a custom Rare file.
+      - [0x93850, c, math/math_acosf]
+      - [0x93930, c, ../libultra/src/naudio/n_resample]
+      - [0x93BD0, c, math/math_arc]
+      - [0x93DE0, c, ../libultra/src/io/pfsisplug]
+      - [0x940E0, c, ../libultra/src/io/motor]
+      - [0x944F0, c, ../libultra/src/io/pfsfreeblocks]
+      - [0x94690, c, ../libultra/src/io/pfsinit]
+      - [0x94730, c, ../libultra/src/io/pfschecker]
+      - [0x950E0, c, ../libultra/src/io/pfsreformat]
+      - [0x95420, c, ../libultra/src/io/pfsnumfiles]
+      - [0x95550, c, ../libultra/src/io/pfsfilestate]
+      - [0x95730, c, ../libultra/src/io/pfssearchfile]
+      - [0x95900, c, ../libultra/src/io/pfsreadwritefile]
+      - [0x95D60, c, ../libultra/src/io/pfsallocatefile]
+      - [0x961E0, c, ../libultra/src/io/pfsselectbank]
+      - [0x96260, c, ../libultra/src/io/contramread]
+      - [0x96490, c, ../libultra/src/io/contpfs]
+      - [0x97030, c, ../libultra/src/io/pfsgetstatus]
+      - [0x97270, c, ../libultra/src/io/contramwrite]
+      - [0x974C0, hasm, ../libultra/src/os/getcount]
+      - [0x974D0, pad, pad974D0] #0x40 bytes of zeroes, could be parameters.s from libultra, but that's 0x60 bytes. Same as DKR.
+      - [0x97510, c, ../libultra/src/os/recvmesg]
+      - [0x97650, c, ../libultra/src/io/aisetfreq]
+      - [0x977B0, c, ../libultra/src/os/createmesgqueue]
+      - [0x977E0, c, ../libultra/src/os/startthread]
+      - [0x97930, c, ../libultra/src/os/stopthread]
+      - [0x979F0, c, ../libultra/src/io/aisetnextbuf]
+      - [0x97AA0, c, ../libultra/src/os/virtualtophysical]
+      - [0x97B20, c, ../libultra/src/os/sendmesg]
+      - [0x97C70, c, ../libultra/src/io/aigetlen]
+      - [0x97C80, c, ../libultra/src/io/pidma]
+      - [0x97D40, c, ../libultra/src/gu/sqrtf]
+      - [0x97D50, c, ../libultra/src/gu/sinf]
+      - [0x97F10, c, ../libultra/src/libc/llcvt]
+      - [0x98120, c, ../libultra/src/os/initialize]
+      - [0x98400, c, ../libultra/src/os/setthreadpri]
+      - [0x984E0, c, ../libultra/src/os/seteventmesg]
+      - [0x98550, c, ../libultra/src/io/controller]
+      - [0x98910, c, ../libultra/src/io/contreaddata]
+      - [0x98B70, c, ../libultra/src/os/settime]
+      - [0x98BA0, c, ../libultra/src/os/gettime]
+      - [0x98C30, c, ../libultra/src/io/spsetstat]
+      - [0x98C40, c, ../libultra/src/io/dpsetstat]
+      - [0x98C50, hasm, ../libultra/src/os/writebackdcache]
+      - [0x98CD0, hasm, ../libultra/src/os/invalicache]
+      - [0x98D50, c, ../libultra/src/io/cartrominit]
+      - [0x98EB0, hasm, ../libultra/src/os/invaldcache]
+      - [0x98F60, hasm, ../libultra/src/libc/bzero]
+      - [0x99000, c, ../libultra/src/io/pfsdeletefile]
+      - [0x99610, hasm, ../libultra/src/os/writebackdcacheall]
+      - [0x99640, c, ../libultra/src/io/vimgr]
+      - [auto, c, ../libultra/src/io/vitbl]
+      - [0x99950, c, ../libultra/src/io/visetmode]
+      - [0x999C0, c, ../libultra/src/io/viblack]
+      - [0x99A30, c, ../libultra/src/io/visetevent]
+      - [0x99AA0, hasm, ../libultra/src/os/setintmask]
+      - [0x99B40, c, ../libultra/src/io/sptask]
+      - [0x99E00, c, ../libultra/src/io/sptaskyielded]
+      - [0x99E80, c, ../libultra/src/io/vigetcurrframebuf]
+      - [0x99EC0, c, ../libultra/src/io/vigetnextframebuf]
+      - [0x99F00, c, ../libultra/src/io/dpsetnextbuf]
+      - [0x99FB0, c, ../libultra/src/io/sptaskyield]
+      - [0x99FD0, c, ../libultra/src/io/visetspecial]
+      - [0x9A190, c, ../libultra/src/io/viswapbuf]
+      - [0x9A1E0, c, ../libultra/src/libc/ll]
+      - [0x9A4A0, c, ../libultra/src/libc/string]
+      - [0x9A540, c, ../libultra/src/os/getactivequeue]
+      - [0x9A550, hasm, ../libultra/src/libc/bcopy]
+      - [0x9A860, c, ../libultra/src/io/piacs]
+      - [0x9A920, c, ../libultra/src/os/getthreadpri]
+      - [0x9A940, hasm, ../libultra/src/os/interrupt]
+      - [0x9A980, c, ../libultra/src/io/pirawdma]
+      - [0x9AA50, c, ../libultra/src/io/epirawdma]
+      - [0x9AC30, c, ../libultra/src/io/devmgr]
+      - [auto, hasm, ../libultra/src/gu/libm_vals]
+      - [0x9B040, c, ../libultra/src/os/thread]
+      - [0x9B080, c, ../libultra/src/os/destroythread]
+      - [0x9B180, c, ../libultra/src/io/epilinkhandle]
+      - [0x9B1D0, c, ../libultra/src/io/epiwrite]
+      - [0x9B220, c, ../libultra/src/io/epiread]
+      - [0x9B270, c, ../libultra/src/io/epidma]
+      - [0x9B310, c, ../libultra/src/libc/syncprintf]
+      - [0x9B370, c, ../libultra/src/io/siacs]
+      - [0x9B430, c, ../libultra/src/io/sirawdma]
+      - [0x9B4E0, c, ../libultra/src/io/crc]
+      - [0x9B660, hasm, ../libultra/src/libc/bcmp]
+      - [0x9B780, c, ../libultra/src/io/vi]
+      - [0x9B8D0, c, ../libultra/src/io/ai]
+      - [0x9B900, hasm, ../libultra/src/os/probetlb]
+      - [0x9B9C0, c, ../libultra/src/os/jammesg]
+      - [0x9BB10, c, ../libultra/src/io/pigetcmdq]
+      - [0x9BB40, hasm, ../libultra/src/os/setsr]
+      - [0x9BB50, hasm, ../libultra/src/os/getsr]
+      - [0x9BB60, hasm, ../libultra/src/os/setfpccsr]
+      - [0x9BB70, c, ../libultra/src/io/sirawread]
+      - [0x9BBC0, c, ../libultra/src/io/sirawwrite]
+      - [0x9BC10, hasm, ../libultra/src/os/unmaptlball]
+      - [0x9BC60, hasm, ../libultra/src/os/maptlbrdb]
+      - [0x9BCC0, hasm, ../libultra/src/os/getcause]
+      - [0x9BCD0, c, ../libultra/src/os/settimer]
+      - [0x9BDB0, c, ../libultra/src/os/timerintr]
+      - [0x9C1B0, c, ../libultra/src/io/vigetcurrcontext]
+      - [0x9C1C0, c, ../libultra/src/io/viswapcontext]
+      - [0x9C520, c, ../libultra/src/io/spsetpc]
+      - [0x9C560, c, ../libultra/src/io/sprawdma]
+      - [0x9C5F0, c, ../libultra/src/io/sp]
+      - [0x9C620, c, ../libultra/src/io/spgetstat]
+      - [0x9C630, c, ../libultra/src/io/dp]
+      - [0x9C660, c, ../libultra/src/os/resetglobalintmask]
+      - [0x9C6C0, c, ../libultra/src/io/epirawwrite]
+      - [0x9C820, c, ../libultra/src/io/epirawread]
+      - [0x9C980, c, ../libultra/src/os/setglobalintmask]
+      - [0x9C9D0, c, ../libultra/src/os/yieldthread]
+      - [0x9CA20, c, ../libultra/src/libc/xprintf]
+      - [0x9D6E0, c, ../libultra/src/io/si]
+      - [0x9D710, hasm, ../libultra/src/os/setcompare]
+      - [0x9D720, c, ../libultra/src/libc/xlitob]
+      - [0x9D9C0, c, ../libultra/src/libc/xldtob]
+      - [0x9E480, c, ../libultra/src/libc/ldiv]
+      # not really sure exact offsets for these...
+      - [0x9E610, textbin, ucode_audio]
+      - [0x9FE50, textbin, ucode_boot]
+      - [0x9FFD0, textbin, ucode_f3ddkr_dram]
+      - [0xA1260, data, audio_manager_1050]
+      - [0xA12C0, .data, audiomgr]
+      - [0xA1400, .data, audio_manager_36D0]
+      - [0xA1420, data, objects]
+      - [0xA18D0, .data, track]
+      - [0xA1A80, data, shadows]
+      - [0xA1C00, data, lights]
+      - [0xA1C20, .data, camlight]
+      - [0xA1D20, data, spranim]
+      - [0xA1DB0, data, explosion]
+      - [0xA1DC0, data, charControl_prefix]
+      - [0xA39B0, .data, charControl]
+      - [0xA3A10, data, charControl_suffix]
+      - [0xA3AC0, data, models]
+      - [0xA3AD0, .data, camera]
+      - [0xA3D90, .data, joy]
+      - [0xA3DA0, .data, level]
+      - [0xA3DD0, data, main]
+      - [0xA3FE0, .data, hasm/ido/math_interrupts]
+      - [0xA3FF0, .data, memory]
+      - [0xA4000, data, saves]
+      - [0xA4130, .data, pi] # new data symbol not in kiosk. Kiosk has no pi data.
+      - [0xA4140, .data, prnBorder]
+      - [0xA41B0, data, rcpFast3d]
+      - [0xA44B0, .data, sched]
+      - [0xA44E0, .data, squads]
+      - [0xA44F0, .data, runLink]
+      - [0xA4500, .data, gameVi]
+      - [0xA4790, data, textures]
+      - [0xA5B20, .data, screen]
+      - [0xA5BB0, data, menu] # so many variables in here are referenced in several files.
+      - [0xA6540, .data, weather]
+      - [0xA6960, data, particles]
+      - [0xA6F80, .data, diprint]
+      - [0xA70B0, .data, diRcpTrace]
+      - [0xA70C0, data, diCpu]
+      - [0xA7380, .data, fx]
+      - [0xA7A30, data, font]
+      - [0xA7B70, .data, ../libultra/src/io/pimgr]
+      - [0xA7BA0, .data, rzip]
+      - [0xA7BB0, .data, subtitles]
+      - [0xA7BC0, .data, hasm/ido/gen_anim_data] # Has a jump table that's data, and not rodata. Splat likes to warn about this.
+      - [0xA8080, .data, ../libultra/src/os/exceptasm]
+      - [0xA80B0, data, anim]
+      - [0xA8190, .data, hasm/ido/math_data_tables]
+      - [0xAA1A0, data, gsSnd]
+      - [0xAA1C0, .data, ../libultra/src/naudio/n_csplayer]
+      - [0xAA3C0, .data, ../libultra/src/naudio/n_sl]
+      - [0xAA3D0, .data, ../libultra/src/naudio/n_synthesizer]
+      - [0xAA3E0, .data, ../libultra/src/naudio/n_drvrNew]
+      - [0xAA420, .data, ../libultra/src/naudio/n_env]
+      - [0xAA520, .data, math/math_arc]
+      - [0xAA630, .data, ../libultra/src/io/contramread]
+      - [0xAA640, .data, ../libultra/src/io/contpfs]
+      - [0xAA650, .data, ../libultra/src/io/aisetnextbuf]
+      - [0xAA660, .data, ../libultra/src/os/initialize]
+      - [0xAA670, .data, ../libultra/src/io/controller]
+      - [0xAA680, .data, ../libultra/src/io/cartrominit]
+      - [0xAA690, .data, ../libultra/src/io/vimgr]
+      - [0xAA6B0, .data, ../libultra/src/io/vitbl]
+      - [0xAAA70, .data, ../libultra/src/io/piacs]
+      - [0xAAA80, .data, ../libultra/src/os/thread]
+      - [0xAAAA0, .data, ../libultra/src/io/siacs]
+      - [0xAAAB0, .data, ../libultra/src/io/vi]
+      - [0xAAB20, .data, ../libultra/src/os/timerintr]
+      - [0xAAB30, .data, ../libultra/src/libc/xprintf]
+      - [0xAAB80, .data, ../libultra/src/libc/xlitob]
+      - [0xAABB0, .rodata, audio_manager_1050]
+      - [0xAAD00, .rodata, audiomgr]
+      - [0xAAD60, .rodata, audio_manager_36D0]
+      - [0xAAD80, .rodata, audio_manager_4C50]
+      - [0xAADD0, .rodata, objects]
+      - [0xAC120, .rodata, track]
+      - [0xAC680, .rodata, shadows]
+      - [0xAC690, .rodata, lights]
+      - [0xAC6B0, .rodata, camlight]
+      - [0xAC6D0, .rodata, spranim]
+      - [0xAC720, .rodata, explosion]
+      - [0xAC910, .rodata, charControl]
+      - [0xACC20, .rodata, models]
+      - [0xACF50, .rodata, boot]
+      - [0xACF80, .rodata, camera]
+      - [0xAD030, .rodata, staticcamera]
+      - [0xAD040, .rodata, level]
+      - [0xAD0D0, .rodata, main]
+      - [0xAD230, .rodata, hasm/ido/math_vectors]
+      - [0xAD260, .rodata, memory]
+      - [0xAD3E0, .rodata, saves]
+      - [0xAD550, .rodata, sched]
+      - [0xAD8D0, .rodata, squads]
+      - [0xADCD0, .rodata, runLink]
+      - [0xADD50, .rodata, gameVi]
+      - [0xADD90, .rodata, textures]
+      - [0xADF50, .rodata, screen]
+      - [0xADF70, .rodata, menu]
+      - [0xAE1D0, .rodata, weather]
+      - [0xAE1E0, .rodata, particles]
+      - [0xAE450, .rodata, diprint]
+      - [0xAE6C0, .rodata, diRcpTrace]
+      - [0xAE710, .rodata, diRcp]
+      - [0xAF350, .rodata, diCpu]
+      - [0xAF890, .rodata, fx]
+      - [0xAFA20, .rodata, font]
+      - [0xAFA40, .rodata, hasm/ido/inflate]
+      - [0xAFB30, .rodata, ../libultra/src/os/exceptasm]
+      - [0xAFB80, .rodata, ../libultra/src/gu/perspective]
+      - [0xAFB90, .rodata, anim]
+      - [0xAFE20, .rodata, hit]
+      - [0xB0020, .rodata, gsSnd]
+      - [0xB0170, .rodata, ../libultra/src/naudio/n_csplayer]
+      - [0xB0470, .rodata, ../libultra/src/naudio/n_synthesizer]
+      - [0xB0480, .rodata, ../libultra/src/naudio/cents2ratio]
+      - [0xB0490, .rodata, ../libultra/src/naudio/n_drvrNew]
+      - [0xB04B0, .rodata, ../libultra/src/naudio/n_synsetfxparam]
+      - [0xB04C0, .rodata, ../libultra/src/naudio/n_reverb]
+      - [0xB04F0, .rodata, ../libultra/src/naudio/n_env]
+      - [0xB0540, .rodata, math/math_atan]
+      - [0xB0560, .rodata, ../libultra/src/naudio/n_auxbus]
+      - [0xB0570, .rodata, ../libultra/src/naudio/n_resample2]
+      - [0xB0580, .rodata, math/math_acosf]
+      - [0xB0590, .rodata, ../libultra/src/naudio/n_resample]
+      - [0xB05A0, .rodata, ../libultra/src/gu/sinf]
+      - [0xB05F0, .rodata, ../libultra/src/libc/llcvt]
+      - [0xB0600, .rodata, ../libultra/src/os/setintmask]
+      - [0xB0680, .rodata, ../libultra/src/io/devmgr]
+      - [0xB06A0, .rodata, ../libultra/src/gu/libm_vals]
+      - [0xB06B0, .rodata, ../libultra/src/libc/xprintf]
+      - [0xB07B0, .rodata, ../libultra/src/libc/xldtob]
+      # not really sure exact offsets for these...
+      - { start: 0xB0810, type: databin, name: data_audio,       linker_section_order: .rodata }
+      - { start: 0xB0AD0, type: databin, name: data_unk,         linker_section_order: .rodata }
+      - { start: 0xB0F50, type: databin, name: data_f3ddkr_dram, linker_section_order: .rodata }
+      - { type: bss, vram: 0x800B0B50, name: audio_manager_1050 }
+      - { type: bss, vram: 0x800E97A0, name: audiomgr }
+      - { type: .bss, vram: 0x800F29F0, name: audio_manager_36D0 }
+      - { type: bss, vram: 0x800F2B10, name: audio_manager_4C50 }
+      - { type: .bss, vram: 0x800F2C60, name: objects }
+      - { type: .bss, vram: 0x800F2F70, name: track }
+      - { type: bss, vram: 0x800F33D0, name: shadows }
+      - { type: bss, vram: 0x800F5B20, name: lights }
+      - { type: .bss, vram: 0x800F5B50, name: camlight }
+      - { type: bss, vram: 0x800F6B00, name: explosion }
+      - { type: .bss, vram: 0x800F6DA0, name: charControl }
+      - { type: bss, vram: 0x800F6F10, name: models }
+      - { type: .bss, vram: 0x800F7060, name: boot }
+      - { type: .bss, vram: 0x800F94D0, name: hasm/entrypoint }
+      - { type: .bss, vram: 0x800FA4D0, name: camera }
+      - { type: .bss, vram: 0x800FB080, name: staticcamera }
+      - { type: .bss, vram: 0x800FB090, name: joy }
+      - { type: .bss, vram: 0x800FB110, name: level }
+      - { type: bss, vram: 0x800FB400, name: main }
+      - { type: .bss, vram: 0x800FD820, name: hasm/ido/refractOutputAssembler }
+      - { type: .bss, vram: 0x800FD840, name: memory }
+      - { type: bss, vram: 0x800FDDB0, name: saves }
+      - { type: .bss, vram: 0x800FDFE0, name: pi }
+      - { type: bss, vram: 0x800FE080, name: rcpFast3d }
+      - { type: .bss, vram: 0x800FE950, name: sched }
+      - { type: .bss, vram: 0x800FE9A0, name: squads }
+      - { type: .bss, vram: 0x800FEAA0, name: runLink }
+      - { type: .bss, vram: 0x800FEB60, name: gameVi }
+      - { type: bss, vram: 0x800FECE0, name: textures }
+      - { type: .bss, vram: 0x800FED50, name: menu }
+      - { type: .bss, vram: 0x80100840, name: weather }
+      - { type: bss, vram: 0x801008E0, name: particles }
+      - { type: .bss, vram: 0x80100960, name: diprint }
+      - { type: .bss, vram: 0x801012A0, name: diRcpTrace }
+      - { type: bss, vram: 0x801012B0, name: diCpu }
+      - { type: bss, vram: 0x80102760, name: fx }
+      - { type: bss, vram: 0x80103BA0, name: font }
+      - { type: .bss, vram: 0x80104110, name: ../libultra/src/io/pimgr }
+      - { type: .bss, vram: 0x80104550, name: rzip }
+      - { type: .bss, vram: 0x80104560, name: subtitles }
+      - { type: .bss, vram: 0x801045A0, name: ../libultra/src/io/leointerrupt }
+      - { type: bss, vram: 0x801045B0, name: anim }
+      - { type: bss, vram: 0x801047E0, name: hit }
+      - { type: .bss, vram: 0x80104E50, name: fmvInit }
+      - { type: .bss, vram: 0x80104EA0, name: ../libultra/src/flash/flashinit }
+      - { type: bss, vram: 0x80104F60, name: gsSnd }
+      - { type: .bss, vram: 0x80104FD0, name: ../libultra/src/naudio/n_csplayer }
+      - { type: .bss, vram: 0x80105010, name: ../libultra/src/naudio/alsurround }
+      - { type: .bss, vram: 0x80105020, name: ../libultra/src/naudio/n_event }
+      - { type: .bss, vram: 0x80105030, name: ../libultra/src/io/pfsisplug }
+      - { type: .bss, vram: 0x80105070, name: ../libultra/src/io/motor }
+      - { type: .bss, vram: 0x80105170, name: ../libultra/src/io/contpfs }
+      - { type: .bss, vram: 0x80105270, name: ../libultra/src/os/initialize }
+      - { type: .bss, vram: 0x80105280, name: ../libultra/src/os/seteventmesg }
+      - { type: .bss, vram: 0x80105300, name: ../libultra/src/io/controller }
+      - { type: .bss, vram: 0x80105390, name: ../libultra/src/io/cartrominit }
+      - { type: .bss, vram: 0x80105410, name: ../libultra/src/io/vimgr }
+      - { type: .bss, vram: 0x80105730, name: ../libultra/src/io/sptask }
+      - { type: .bss, vram: 0x80105770, name: ../libultra/src/io/piacs }
+      - { type: .bss, vram: 0x80105790, name: ../libultra/src/debug/kdebugserver }
+      - { type: .bss, vram: 0x80105940, name: ../libultra/src/io/siacs }
+      - { type: .bss, vram: 0x80105960, name: ../libultra/src/os/timerintr }
+
+  - name: assets_lut
+    type: bin
+    start: 0xB1750
+
+  - name: assets #?
+    type: bin
+    start: 0xB1880
+
+  # 8 bytes to contain the address that tried to load an overlay, and the index into it's overlayRomTable entry
+  - name: mainRelocTable
+    type: bin
+    start: 0x1ECF220
+
+  # 4 bytes to describe which overlay and function to load
+  - name: overlayRomTable
+    type: bin
+    start: 0x1ED0270
+
+  - name: overlayTable
+    type: bin
+    start: 0x1ED2780
+
+  # RunLink adds a separate base to each section at load time.
+  - name: overlay_1
+    type: group
+    extract: false
+    start: 0x1ED3B20
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o1
+    exclusive_ram_id: overlay_1
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1ED3B20, c, overlay_1]
+
+  - name: droplet_data
+    type: group
+    extract: false
+    start: 0x1ED4750
+    vram: 0x0
+    dir: overlays/o1
+    exclusive_ram_id: droplet_data
+    subsegments:
+      - [0x1ED4750, .data, overlay_1]
+
+  - name: droplet_rodata
+    type: group
+    extract: false
+    start: 0x1ED4780
+    vram: 0x0
+    dir: overlays/o1
+    exclusive_ram_id: droplet_rodata
+    subsegments:
+      - [0x1ED4780, .rodata, overlay_1]
+
+  - name: droplet_pool
+    type: group
+    extract: false
+    start: 0x1ED4790
+    vram: 0x0
+    bss_size: 0x1010
+    dir: overlays/o1
+    exclusive_ram_id: droplet_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_1 }
+
+  - name: droplet_reloc
+    type: group
+    start: 0x1ED4790
+    vram: 0x0
+    dir: overlays/o1
+    exclusive_ram_id: droplet_reloc
+    subsegments:
+      - [0x1ED4790, bin, overlay_1_reloc]
+      - [0x1ED4800, bin, overlay_1_secondary_reloc]
+
+  - name: overlay_2
+    type: group
+    extract: false
+    start: 0x1ED49E0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o2
+    exclusive_ram_id: overlay_2
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1ED49E0, c, overlay_2]
+
+  - name: refract_pool
+    type: code
+    align: 0x8
+    extract: false
+    start: 0x1ED5230
+    vram: 0x0
+    bss_size: 0x47A0
+    dir: overlays/o2
+    exclusive_ram_id: refract_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_2 }
+
+  - name: refract_reloc
+    type: group
+    start: 0x1ED5230
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o2
+    exclusive_ram_id: refract_reloc
+    subsegments:
+      - [0x1ED5230, bin, overlay_2_reloc]
+      - [0x1ED5418, bin, overlay_2_secondary_reloc]
+
+  - name: overlay_3
+    type: group
+    extract: false
+    start: 0x1ED54E0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o3
+    exclusive_ram_id: overlay_3
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1ED54E0, c, overlay_3]
+
+  - name: squads_data
+    type: group
+    extract: false
+    start: 0x1EECEF0
+    vram: 0x0
+    dir: overlays/o3
+    exclusive_ram_id: squads_data
+    subsegments:
+      - [0x1EECEF0, .data, overlay_3]
+
+  - name: squads_rodata
+    type: group
+    extract: false
+    start: 0x1EEECF0
+    vram: 0x0
+    dir: overlays/o3
+    exclusive_ram_id: squads_rodata
+    subsegments:
+      - [0x1EEECF0, .rodata, overlay_3]
+
+  - name: squads_pool
+    type: group
+    extract: false
+    start: 0x1EEF600
+    vram: 0x0
+    bss_size: 0xE00
+    dir: overlays/o3
+    exclusive_ram_id: squads_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_3 }
+
+  - name: squads_reloc
+    type: group
+    start: 0x1EEF600
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o3
+    exclusive_ram_id: squads_reloc
+    subsegments:
+      - [0x1EEF600, bin, overlay_3_reloc]
+      - [0x1EF0A88, bin, overlay_3_secondary_reloc]
+
+  - name: overlay_4
+    type: group
+    extract: false
+    start: 0x1EF62F0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o4
+    exclusive_ram_id: overlay_4
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1EF62F0, c, overlay_4]
+
+  - name: o4_data
+    type: group
+    extract: false
+    start: 0x1EF7950
+    vram: 0x0
+    dir: overlays/o4
+    exclusive_ram_id: o4_data
+    subsegments:
+      - [0x1EF7950, .data, overlay_4]
+
+  - name: o4_rodata
+    type: group
+    extract: false
+    start: 0x1EF7A20
+    vram: 0x0
+    dir: overlays/o4
+    exclusive_ram_id: o4_rodata
+    subsegments:
+      - [0x1EF7A20, .rodata, overlay_4]
+
+  - name: o4_pool
+    type: group
+    extract: false
+    start: 0x1EF7A50
+    vram: 0x0
+    bss_size: 0x160
+    dir: overlays/o4
+    exclusive_ram_id: o4_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_4 }
+
+  - name: o4_reloc
+    type: group
+    start: 0x1EF7A50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o4
+    exclusive_ram_id: o4_reloc
+    subsegments:
+      - [0x1EF7A50, bin, overlay_4_reloc]
+      - [0x1EF7C00, bin, overlay_4_secondary_reloc]
+
+  - name: overlay_5
+    type: group
+    extract: false
+    start: 0x1EF7DC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o5
+    exclusive_ram_id: overlay_5
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1EF7DC0, c, overlay_5]
+
+  - name: o5_data
+    type: group
+    extract: false
+    start: 0x1EF8AD0
+    vram: 0x0
+    dir: overlays/o5
+    exclusive_ram_id: o5_data
+    subsegments:
+      - [0x1EF8AD0, .data, overlay_5]
+
+  - name: o5_rodata
+    type: group
+    extract: false
+    start: 0x1EF8B10
+    vram: 0x0
+    dir: overlays/o5
+    exclusive_ram_id: o5_rodata
+    subsegments:
+      - [0x1EF8B10, .rodata, overlay_5]
+
+  - name: o5_pool
+    type: group
+    extract: false
+    start: 0x1EF8B20
+    vram: 0x0
+    bss_size: 0xA0
+    dir: overlays/o5
+    exclusive_ram_id: o5_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_5 }
+
+  - name: o5_reloc
+    type: group
+    start: 0x1EF8B20
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o5
+    exclusive_ram_id: o5_reloc
+    subsegments:
+      - [0x1EF8B20, bin, overlay_5_reloc]
+      - [0x1EF8BB0, bin, overlay_5_secondary_reloc]
+
+  - name: overlay_6
+    type: group
+    extract: false
+    start: 0x1EF8F60
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o6
+    exclusive_ram_id: overlay_6
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1EF8F60, c, overlay_6]
+
+  - name: o6_data
+    type: group
+    extract: false
+    start: 0x1EFA900
+    vram: 0x0
+    dir: overlays/o6
+    exclusive_ram_id: o6_data
+    subsegments:
+      - [0x1EFA900, .data, overlay_6]
+
+  - name: o6_rodata
+    type: group
+    extract: false
+    start: 0x1EFAA20
+    vram: 0x0
+    dir: overlays/o6
+    exclusive_ram_id: o6_rodata
+    subsegments:
+      - [0x1EFAA20, .rodata, overlay_6]
+
+  - name: o6_pool
+    type: group
+    extract: false
+    start: 0x1EFAA70
+    vram: 0x0
+    bss_size: 0xF0
+    dir: overlays/o6
+    exclusive_ram_id: o6_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_6 }
+
+  - name: o6_reloc
+    type: group
+    start: 0x1EFAA70
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o6
+    exclusive_ram_id: o6_reloc
+    subsegments:
+      - [0x1EFAA70, bin, overlay_6_reloc]
+      - [0x1EFAD90, bin, overlay_6_secondary_reloc]
+
+  - name: overlay_7
+    type: group
+    extract: false
+    start: 0x1EFB128
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o7
+    exclusive_ram_id: overlay_7
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1EFB128, c, overlay_7]
+
+  - name: o7_data
+    type: group
+    extract: false
+    start: 0x1EFDA88
+    vram: 0x0
+    dir: overlays/o7
+    exclusive_ram_id: o7_data
+    subsegments:
+      - [0x1EFDA88, .data, overlay_7]
+
+  - name: o7_rodata
+    type: group
+    extract: false
+    start: 0x1EFDBD8
+    vram: 0x0
+    dir: overlays/o7
+    exclusive_ram_id: o7_rodata
+    subsegments:
+      - [0x1EFDBD8, .rodata, overlay_7]
+
+  - name: o7_pool
+    type: group
+    extract: false
+    start: 0x1EFDD58
+    vram: 0x0
+    bss_size: 0x1B0
+    dir: overlays/o7
+    exclusive_ram_id: o7_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_7 }
+
+  - name: o7_reloc
+    type: group
+    start: 0x1EFDD58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o7
+    exclusive_ram_id: o7_reloc
+    subsegments:
+      - [0x1EFDD58, bin, overlay_7_reloc]
+      - [0x1EFE170, bin, overlay_7_secondary_reloc]
+
+  - name: overlay_8
+    type: group
+    extract: false
+    start: 0x1EFF168
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o8
+    exclusive_ram_id: overlay_8
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1EFF168, c, overlay_8]
+
+  - name: o8_data
+    type: group
+    extract: false
+    start: 0x1F007C8
+    vram: 0x0
+    dir: overlays/o8
+    exclusive_ram_id: o8_data
+    subsegments:
+      - [0x1F007C8, .data, overlay_8]
+
+  - name: o8_rodata
+    type: group
+    extract: false
+    start: 0x1F008F8
+    vram: 0x0
+    dir: overlays/o8
+    exclusive_ram_id: o8_rodata
+    subsegments:
+      - [0x1F008F8, .rodata, overlay_8]
+
+  - name: o8_pool
+    type: group
+    extract: false
+    start: 0x1F00908
+    vram: 0x0
+    bss_size: 0x15A0
+    dir: overlays/o8
+    exclusive_ram_id: o8_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_8 }
+
+  - name: o8_reloc
+    type: group
+    start: 0x1F00908
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o8
+    exclusive_ram_id: o8_reloc
+    subsegments:
+      - [0x1F00908, bin, overlay_8_reloc]
+      - [0x1F00A68, bin, overlay_8_secondary_reloc]
+
+  - name: overlay_9
+    type: group
+    extract: false
+    start: 0x1F00DD8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o9
+    exclusive_ram_id: overlay_9
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F00DD8, c, overlay_9]
+
+  - name: o9_data
+    type: group
+    extract: false
+    start: 0x1F05178
+    vram: 0x0
+    dir: overlays/o9
+    exclusive_ram_id: o9_data
+    subsegments:
+      - [0x1F05178, .data, overlay_9]
+
+  - name: o9_rodata
+    type: group
+    extract: false
+    start: 0x1F056F8
+    vram: 0x0
+    dir: overlays/o9
+    exclusive_ram_id: o9_rodata
+    subsegments:
+      - [0x1F056F8, .rodata, overlay_9]
+
+  - name: o9_pool
+    type: group
+    extract: false
+    start: 0x1F05768
+    vram: 0x0
+    bss_size: 0x4E40
+    dir: overlays/o9
+    exclusive_ram_id: o9_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_9 }
+
+  - name: o9_reloc
+    type: group
+    start: 0x1F05768
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o9
+    exclusive_ram_id: o9_reloc
+    subsegments:
+      - [0x1F05768, bin, overlay_9_reloc]
+      - [0x1F05F10, bin, overlay_9_secondary_reloc]
+
+  - name: overlay_10
+    type: group
+    extract: false
+    start: 0x1F06D10
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o10
+    exclusive_ram_id: overlay_10
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F06D10, c, overlay_10]
+
+  - name: o10_data
+    type: group
+    extract: false
+    start: 0x1F073A0
+    vram: 0x0
+    dir: overlays/o10
+    exclusive_ram_id: o10_data
+    subsegments:
+      - [0x1F073A0, .data, overlay_10]
+
+  - name: o10_pool
+    type: group
+    extract: false
+    start: 0x1F073B0
+    vram: 0x0
+    bss_size: 0x140
+    dir: overlays/o10
+    exclusive_ram_id: o10_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_10 }
+
+  - name: o10_reloc
+    type: group
+    start: 0x1F073B0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o10
+    exclusive_ram_id: o10_reloc
+    subsegments:
+      - [0x1F073B0, bin, overlay_10_reloc]
+      - [0x1F07400, bin, overlay_10_secondary_reloc]
+
+  - name: overlay_11
+    type: group
+    extract: false
+    start: 0x1F07558
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o11
+    exclusive_ram_id: overlay_11
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F07558, c, overlay_11]
+
+  - name: o11_rodata
+    type: group
+    extract: false
+    start: 0x1F091B8
+    vram: 0x0
+    dir: overlays/o11
+    exclusive_ram_id: o11_rodata
+    subsegments:
+      - [0x1F091B8, .rodata, overlay_11]
+
+  - name: o11_pool
+    type: group
+    extract: false
+    start: 0x1F091C8
+    vram: 0x0
+    bss_size: 0x3E0
+    dir: overlays/o11
+    exclusive_ram_id: o11_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_11 }
+
+  - name: o11_reloc
+    type: group
+    start: 0x1F091C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o11
+    exclusive_ram_id: o11_reloc
+    subsegments:
+      - [0x1F091C8, bin, overlay_11_reloc]
+      - [0x1F09260, bin, overlay_11_secondary_reloc]
+
+  - name: overlay_12
+    type: group
+    extract: false
+    start: 0x1F093A8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o12
+    exclusive_ram_id: overlay_12
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F093A8, c, overlay_12]
+
+  - name: o12_data
+    type: group
+    extract: false
+    start: 0x1F0ACC8
+    vram: 0x0
+    dir: overlays/o12
+    exclusive_ram_id: o12_data
+    subsegments:
+      - [0x1F0ACC8, .data, overlay_12]
+
+  - name: o12_rodata
+    type: group
+    extract: false
+    start: 0x1F0AF78
+    vram: 0x0
+    dir: overlays/o12
+    exclusive_ram_id: o12_rodata
+    subsegments:
+      - [0x1F0AF78, .rodata, overlay_12]
+
+  - name: o12_pool
+    type: code
+    align: 0x8
+    extract: false
+    start: 0x1F0AF88
+    vram: 0x0
+    bss_size: 0x60
+    dir: overlays/o12
+    exclusive_ram_id: o12_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_12 }
+
+  - name: o12_reloc
+    type: group
+    start: 0x1F0AF88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o12
+    exclusive_ram_id: o12_reloc
+    subsegments:
+      - [0x1F0AF88, bin, overlay_12_reloc]
+      - [0x1F0B2A8, bin, overlay_12_secondary_reloc]
+
+  - name: overlay_13
+    type: group
+    extract: false
+    start: 0x1F0BCE0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o13
+    exclusive_ram_id: overlay_13
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F0BCE0, c, overlay_13]
+
+  - name: o13_data
+    type: group
+    extract: false
+    start: 0x1F0CEA0
+    vram: 0x0
+    dir: overlays/o13
+    exclusive_ram_id: o13_data
+    subsegments:
+      - [0x1F0CEA0, .data, overlay_13]
+
+  - name: o13_rodata
+    type: group
+    extract: false
+    start: 0x1F0D450
+    vram: 0x0
+    dir: overlays/o13
+    exclusive_ram_id: o13_rodata
+    subsegments:
+      - [0x1F0D450, .rodata, overlay_13]
+
+  - name: o13_reloc
+    type: group
+    start: 0x1F0D4B0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o13
+    exclusive_ram_id: o13_reloc
+    subsegments:
+      - [0x1F0D4B0, bin, overlay_13_reloc]
+      - [0x1F0D6D8, bin, overlay_13_secondary_reloc]
+
+  - name: overlay_14
+    type: group
+    extract: false
+    start: 0x1F0D958
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o14
+    exclusive_ram_id: overlay_14
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F0D958, c, overlay_14]
+
+  - name: o14_data
+    type: group
+    extract: false
+    start: 0x1F117C8
+    vram: 0x0
+    dir: overlays/o14
+    exclusive_ram_id: o14_data
+    subsegments:
+      - [0x1F117C8, .data, overlay_14]
+
+  - name: o14_rodata
+    type: group
+    extract: false
+    start: 0x1F12188
+    vram: 0x0
+    dir: overlays/o14
+    exclusive_ram_id: o14_rodata
+    subsegments:
+      - [0x1F12188, .rodata, overlay_14]
+
+  - name: o14_pool
+    type: group
+    extract: false
+    start: 0x1F121E8
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o14
+    exclusive_ram_id: o14_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_14 }
+
+  - name: o14_reloc
+    type: group
+    start: 0x1F121E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o14
+    exclusive_ram_id: o14_reloc
+    subsegments:
+      - [0x1F121E8, bin, overlay_14_reloc]
+      - [0x1F13300, bin, overlay_14_secondary_reloc]
+
+  - name: overlay_15
+    type: group
+    extract: false
+    start: 0x1F13980
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o15
+    exclusive_ram_id: overlay_15
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F13980, c, overlay_15]
+
+  - name: o15_data
+    type: group
+    extract: false
+    start: 0x1F1B790
+    vram: 0x0
+    dir: overlays/o15
+    exclusive_ram_id: o15_data
+    subsegments:
+      - [0x1F1B790, .data, overlay_15]
+
+  - name: o15_rodata
+    type: group
+    extract: false
+    start: 0x1F1C070
+    vram: 0x0
+    dir: overlays/o15
+    exclusive_ram_id: o15_rodata
+    subsegments:
+      - [0x1F1C070, .rodata, overlay_15]
+
+  - name: o15_pool
+    type: group
+    extract: false
+    start: 0x1F1C340
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o15
+    exclusive_ram_id: o15_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_15 }
+
+  - name: o15_reloc
+    type: group
+    start: 0x1F1C340
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o15
+    exclusive_ram_id: o15_reloc
+    subsegments:
+      - [0x1F1C340, bin, overlay_15_reloc]
+      - [0x1F1CE60, bin, overlay_15_secondary_reloc]
+
+  - name: overlay_16
+    type: group
+    extract: false
+    start: 0x1F1E018
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o16
+    exclusive_ram_id: overlay_16
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F1E018, c, overlay_16]
+
+  - name: o16_data
+    type: group
+    extract: false
+    start: 0x1F25608
+    vram: 0x0
+    dir: overlays/o16
+    exclusive_ram_id: o16_data
+    subsegments:
+      - [0x1F25608, .data, overlay_16]
+
+  - name: o16_rodata
+    type: group
+    extract: false
+    start: 0x1F25E38
+    vram: 0x0
+    dir: overlays/o16
+    exclusive_ram_id: o16_rodata
+    subsegments:
+      - [0x1F25E38, .rodata, overlay_16]
+
+  - name: o16_pool
+    type: group
+    extract: false
+    start: 0x1F260E8
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o16
+    exclusive_ram_id: o16_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_16 }
+
+  - name: o16_reloc
+    type: group
+    start: 0x1F260E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o16
+    exclusive_ram_id: o16_reloc
+    subsegments:
+      - [0x1F260E8, bin, overlay_16_reloc]
+      - [0x1F26B18, bin, overlay_16_secondary_reloc]
+
+  - name: overlay_17
+    type: group
+    extract: false
+    start: 0x1F27B48
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o17
+    exclusive_ram_id: overlay_17
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F27B48, c, overlay_17]
+
+  - name: o17_data
+    type: group
+    extract: false
+    start: 0x1F2DD88
+    vram: 0x0
+    dir: overlays/o17
+    exclusive_ram_id: o17_data
+    subsegments:
+      - [0x1F2DD88, .data, overlay_17]
+
+  - name: o17_rodata
+    type: group
+    extract: false
+    start: 0x1F2E308
+    vram: 0x0
+    dir: overlays/o17
+    exclusive_ram_id: o17_rodata
+    subsegments:
+      - [0x1F2E308, .rodata, overlay_17]
+
+  - name: o17_pool
+    type: group
+    extract: false
+    start: 0x1F2E4F8
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o17
+    exclusive_ram_id: o17_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_17 }
+
+  - name: o17_reloc
+    type: group
+    start: 0x1F2E4F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o17
+    exclusive_ram_id: o17_reloc
+    subsegments:
+      - [0x1F2E4F8, bin, overlay_17_reloc]
+      - [0x1F2ED88, bin, overlay_17_secondary_reloc]
+
+  - name: overlay_18
+    type: group
+    extract: false
+    start: 0x1F2F9D8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o18
+    exclusive_ram_id: overlay_18
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F2F9D8, c, overlay_18]
+
+  - name: o18_data
+    type: group
+    extract: false
+    start: 0x1F36048
+    vram: 0x0
+    dir: overlays/o18
+    exclusive_ram_id: o18_data
+    subsegments:
+      - [0x1F36048, .data, overlay_18]
+
+  - name: o18_rodata
+    type: group
+    extract: false
+    start: 0x1F36418
+    vram: 0x0
+    dir: overlays/o18
+    exclusive_ram_id: o18_rodata
+    subsegments:
+      - [0x1F36418, .rodata, overlay_18]
+
+  - name: o18_pool
+    type: group
+    extract: false
+    start: 0x1F36588
+    vram: 0x0
+    bss_size: 0x170
+    dir: overlays/o18
+    exclusive_ram_id: o18_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_18 }
+
+  - name: o18_reloc
+    type: group
+    start: 0x1F36588
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o18
+    exclusive_ram_id: o18_reloc
+    subsegments:
+      - [0x1F36588, bin, overlay_18_reloc]
+      - [0x1F38018, bin, overlay_18_secondary_reloc]
+
+  - name: overlay_19
+    type: group
+    extract: false
+    start: 0x1F39F30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o19
+    exclusive_ram_id: overlay_19
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F39F30, c, overlay_19]
+
+  - name: o19_data
+    type: group
+    extract: false
+    start: 0x1F3B010
+    vram: 0x0
+    dir: overlays/o19
+    exclusive_ram_id: o19_data
+    subsegments:
+      - [0x1F3B010, .data, overlay_19]
+
+  - name: o19_rodata
+    type: group
+    extract: false
+    start: 0x1F3B180
+    vram: 0x0
+    dir: overlays/o19
+    exclusive_ram_id: o19_rodata
+    subsegments:
+      - [0x1F3B180, .rodata, overlay_19]
+
+  - name: o19_pool
+    type: code
+    align: 0x8
+    extract: false
+    start: 0x1F3B2E0
+    vram: 0x0
+    bss_size: 0x70
+    dir: overlays/o19
+    exclusive_ram_id: o19_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_19 }
+
+  - name: o19_reloc
+    type: group
+    start: 0x1F3B2E0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o19
+    exclusive_ram_id: o19_reloc
+    subsegments:
+      - [0x1F3B2E0, bin, overlay_19_reloc]
+      - [0x1F3B9A0, bin, overlay_19_secondary_reloc]
+
+  - name: overlay_20
+    type: group
+    extract: false
+    start: 0x1F3C1F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o20
+    exclusive_ram_id: overlay_20
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F3C1F8, c, overlay_20]
+
+  - name: o20_rodata
+    type: group
+    extract: false
+    start: 0x1F3C628
+    vram: 0x0
+    dir: overlays/o20
+    exclusive_ram_id: o20_rodata
+    subsegments:
+      - [0x1F3C628, .rodata, overlay_20]
+
+  - name: o20_reloc
+    type: group
+    start: 0x1F3C638
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o20
+    exclusive_ram_id: o20_reloc
+    subsegments:
+      - [0x1F3C638, bin, overlay_20_reloc]
+      - [0x1F3C678, bin, overlay_20_secondary_reloc]
+
+  - name: overlay_22
+    type: group
+    extract: false
+    start: 0x1F3C688
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o22
+    exclusive_ram_id: overlay_22
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F3C688, c, overlay_22]
+
+  - name: o22_data
+    type: group
+    extract: false
+    start: 0x1F3F868
+    vram: 0x0
+    dir: overlays/o22
+    exclusive_ram_id: o22_data
+    subsegments:
+      - [0x1F3F868, .data, overlay_22]
+
+  - name: o22_rodata
+    type: group
+    extract: false
+    start: 0x1F3FBB8
+    vram: 0x0
+    dir: overlays/o22
+    exclusive_ram_id: o22_rodata
+    subsegments:
+      - [0x1F3FBB8, .rodata, overlay_22]
+
+  - name: o22_pool
+    type: group
+    extract: false
+    start: 0x1F3FC38
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o22
+    exclusive_ram_id: o22_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_22 }
+
+  - name: o22_reloc
+    type: group
+    start: 0x1F3FC38
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o22
+    exclusive_ram_id: o22_reloc
+    subsegments:
+      - [0x1F3FC38, bin, overlay_22_reloc]
+      - [0x1F404E0, bin, overlay_22_secondary_reloc]
+
+  - name: overlay_23
+    type: group
+    extract: false
+    start: 0x1F410C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o23
+    exclusive_ram_id: overlay_23
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F410C8, c, overlay_23]
+
+  - name: o23_data
+    type: group
+    extract: false
+    start: 0x1F417A8
+    vram: 0x0
+    dir: overlays/o23
+    exclusive_ram_id: o23_data
+    subsegments:
+      - [0x1F417A8, .data, overlay_23]
+
+  - name: o23_pool
+    type: group
+    extract: false
+    start: 0x1F418A8
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o23
+    exclusive_ram_id: o23_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_23 }
+
+  - name: o23_reloc
+    type: group
+    start: 0x1F418A8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o23
+    exclusive_ram_id: o23_reloc
+    subsegments:
+      - [0x1F418A8, bin, overlay_23_reloc]
+      - [0x1F418E8, bin, overlay_23_secondary_reloc]
+
+  - name: overlay_24
+    type: group
+    extract: false
+    start: 0x1F41B30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o24
+    exclusive_ram_id: overlay_24
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F41B30, c, overlay_24]
+
+  - name: o24_rodata
+    type: group
+    extract: false
+    start: 0x1F43490
+    vram: 0x0
+    dir: overlays/o24
+    exclusive_ram_id: o24_rodata
+    subsegments:
+      - [0x1F43490, .rodata, overlay_24]
+
+  - name: o24_pool
+    type: group
+    extract: false
+    start: 0x1F434C0
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o24
+    exclusive_ram_id: o24_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_24 }
+
+  - name: o24_reloc
+    type: group
+    start: 0x1F434C0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o24
+    exclusive_ram_id: o24_reloc
+    subsegments:
+      - [0x1F434C0, bin, overlay_24_reloc]
+      - [0x1F438A0, bin, overlay_24_secondary_reloc]
+
+  - name: overlay_25
+    type: code
+    start: 0x1F438D8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o25
+    exclusive_ram_id: overlay_25
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F438D8, c, overlay_25]
+      - [0x1F440A8, bin, overlay_25_reloc]
+      - [0x1F44350, bin, overlay_25_secondary_reloc]
+
+  - name: overlay_26
+    type: group
+    extract: false
+    start: 0x1F443A8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o26
+    exclusive_ram_id: overlay_26
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F443A8, c, overlay_26]
+
+  - name: o26_rodata
+    type: group
+    extract: false
+    start: 0x1F45398
+    vram: 0x0
+    dir: overlays/o26
+    exclusive_ram_id: o26_rodata
+    subsegments:
+      - [0x1F45398, .rodata, overlay_26]
+
+  - name: o26_reloc
+    type: group
+    start: 0x1F453D8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o26
+    exclusive_ram_id: o26_reloc
+    subsegments:
+      - [0x1F453D8, bin, overlay_26_reloc]
+      - [0x1F456C8, bin, overlay_26_secondary_reloc]
+
+  - name: overlay_27
+    type: group
+    extract: false
+    start: 0x1F45710
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o27
+    exclusive_ram_id: overlay_27
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F45710, c, overlay_27]
+
+  - name: o27_data
+    type: group
+    extract: false
+    start: 0x1F45B50
+    vram: 0x0
+    dir: overlays/o27
+    exclusive_ram_id: o27_data
+    subsegments:
+      - [0x1F45B50, .data, overlay_27]
+
+  - name: o27_reloc
+    type: group
+    start: 0x1F45B60
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o27
+    exclusive_ram_id: o27_reloc
+    subsegments:
+      - [0x1F45B60, bin, overlay_27_reloc]
+      - [0x1F45B70, bin, overlay_27_secondary_reloc]
+
+  - name: overlay_28
+    type: group
+    extract: false
+    start: 0x1F45C40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o28
+    exclusive_ram_id: overlay_28
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F45C40, c, overlay_28]
+
+  - name: o28_data
+    type: group
+    extract: false
+    start: 0x1F477F0
+    vram: 0x0
+    dir: overlays/o28
+    exclusive_ram_id: o28_data
+    subsegments:
+      - [0x1F477F0, .data, overlay_28]
+
+  - name: o28_rodata
+    type: group
+    extract: false
+    start: 0x1F47820
+    vram: 0x0
+    dir: overlays/o28
+    exclusive_ram_id: o28_rodata
+    subsegments:
+      - [0x1F47820, .rodata, overlay_28]
+
+  - name: o28_reloc
+    type: group
+    start: 0x1F47860
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o28
+    exclusive_ram_id: o28_reloc
+    subsegments:
+      - [0x1F47860, bin, overlay_28_reloc]
+      - [0x1F47940, bin, overlay_28_secondary_reloc]
+
+  - name: overlay_29
+    type: group
+    extract: false
+    start: 0x1F47A88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o29
+    exclusive_ram_id: overlay_29
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F47A88, c, overlay_29]
+
+  - name: o29_data
+    type: group
+    extract: false
+    start: 0x1F48A18
+    vram: 0x0
+    dir: overlays/o29
+    exclusive_ram_id: o29_data
+    subsegments:
+      - [0x1F48A18, .data, overlay_29]
+
+  - name: o29_rodata
+    type: group
+    extract: false
+    start: 0x1F48A38
+    vram: 0x0
+    dir: overlays/o29
+    exclusive_ram_id: o29_rodata
+    subsegments:
+      - [0x1F48A38, .rodata, overlay_29]
+
+  - name: o29_pool
+    type: group
+    extract: false
+    start: 0x1F48A58
+    vram: 0x0
+    bss_size: 0x50
+    dir: overlays/o29
+    exclusive_ram_id: o29_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_29 }
+
+  - name: o29_reloc
+    type: group
+    start: 0x1F48A58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o29
+    exclusive_ram_id: o29_reloc
+    subsegments:
+      - [0x1F48A58, bin, overlay_29_reloc]
+      - [0x1F48B70, bin, overlay_29_secondary_reloc]
+
+  - name: overlay_30
+    type: code
+    start: 0x1F490D0
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o30
+    exclusive_ram_id: overlay_30
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F490D0, c, overlay_30]
+      - [0x1F4ABA0, bin, overlay_30_reloc]
+      - [0x1F4AC00, bin, overlay_30_secondary_reloc]
+
+  - name: overlay_31
+    type: group
+    extract: false
+    start: 0x1F4AC50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o31
+    exclusive_ram_id: overlay_31
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F4AC50, c, overlay_31]
+
+  - name: o31_data
+    type: group
+    extract: false
+    start: 0x1F4E9D0
+    vram: 0x0
+    dir: overlays/o31
+    exclusive_ram_id: o31_data
+    subsegments:
+      - [0x1F4E9D0, .data, overlay_31]
+
+  - name: o31_rodata
+    type: group
+    extract: false
+    start: 0x1F4EF90
+    vram: 0x0
+    dir: overlays/o31
+    exclusive_ram_id: o31_rodata
+    subsegments:
+      - [0x1F4EF90, .rodata, overlay_31]
+
+  - name: o31_pool
+    type: group
+    extract: false
+    start: 0x1F4F0D0
+    vram: 0x0
+    bss_size: 0x540
+    dir: overlays/o31
+    exclusive_ram_id: o31_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_31 }
+
+  - name: o31_reloc
+    type: group
+    start: 0x1F4F0D0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o31
+    exclusive_ram_id: o31_reloc
+    subsegments:
+      - [0x1F4F0D0, bin, overlay_31_reloc]
+      - [0x1F4FCF0, bin, overlay_31_secondary_reloc]
+
+  - name: overlay_32
+    type: group
+    extract: false
+    start: 0x1F509D0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o32
+    exclusive_ram_id: overlay_32
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F509D0, c, overlay_32]
+
+  - name: o32_data
+    type: group
+    extract: false
+    start: 0x1F53040
+    vram: 0x0
+    dir: overlays/o32
+    exclusive_ram_id: o32_data
+    subsegments:
+      - [0x1F53040, .data, overlay_32]
+
+  - name: o32_rodata
+    type: group
+    extract: false
+    start: 0x1F53BA0
+    vram: 0x0
+    dir: overlays/o32
+    exclusive_ram_id: o32_rodata
+    subsegments:
+      - [0x1F53BA0, .rodata, overlay_32]
+
+  - name: o32_reloc
+    type: group
+    start: 0x1F53C60
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o32
+    exclusive_ram_id: o32_reloc
+    subsegments:
+      - [0x1F53C60, bin, overlay_32_reloc]
+      - [0x1F54120, bin, overlay_32_secondary_reloc]
+
+  - name: overlay_33
+    type: code
+    start: 0x1F54598
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o33
+    exclusive_ram_id: overlay_33
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F54598, c, overlay_33]
+      - [0x1F549E8, bin, overlay_33_reloc]
+
+  - name: overlay_34
+    type: code
+    start: 0x1F54AC8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o34
+    exclusive_ram_id: overlay_34
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F54AC8, c, overlay_34]
+      - [0x1F54F18, bin, overlay_34_reloc]
+      - [0x1F55110, bin, overlay_34_secondary_reloc]
+
+  - name: overlay_35
+    type: code
+    start: 0x1F55118
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o35
+    exclusive_ram_id: overlay_35
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F55118, c, overlay_35]
+      - [0x1F553D8, bin, overlay_35_reloc]
+
+  - name: overlay_36
+    type: group
+    extract: false
+    start: 0x1F55518
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o36
+    exclusive_ram_id: overlay_36
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F55518, c, overlay_36]
+
+  - name: o36_data
+    type: group
+    extract: false
+    start: 0x1F55BE8
+    vram: 0x0
+    dir: overlays/o36
+    exclusive_ram_id: o36_data
+    subsegments:
+      - [0x1F55BE8, .data, overlay_36]
+
+  - name: o36_reloc
+    type: group
+    start: 0x1F55C78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o36
+    exclusive_ram_id: o36_reloc
+    subsegments:
+      - [0x1F55C78, bin, overlay_36_reloc]
+      - [0x1F561B8, bin, overlay_36_secondary_reloc]
+
+  - name: overlay_37
+    type: group
+    extract: false
+    start: 0x1F562D0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o37
+    exclusive_ram_id: overlay_37
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F562D0, c, overlay_37]
+
+  - name: o37_data
+    type: group
+    extract: false
+    start: 0x1F58180
+    vram: 0x0
+    dir: overlays/o37
+    exclusive_ram_id: o37_data
+    subsegments:
+      - [0x1F58180, .data, overlay_37]
+
+  - name: o37_rodata
+    type: group
+    extract: false
+    start: 0x1F58240
+    vram: 0x0
+    dir: overlays/o37
+    exclusive_ram_id: o37_rodata
+    subsegments:
+      - [0x1F58240, .rodata, overlay_37]
+
+  - name: o37_pool
+    type: group
+    extract: false
+    start: 0x1F582C0
+    vram: 0x0
+    bss_size: 0x70
+    dir: overlays/o37
+    exclusive_ram_id: o37_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_37 }
+
+  - name: o37_reloc
+    type: group
+    start: 0x1F582C0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o37
+    exclusive_ram_id: o37_reloc
+    subsegments:
+      - [0x1F582C0, bin, overlay_37_reloc]
+      - [0x1F58938, bin, overlay_37_secondary_reloc]
+
+  - name: overlay_38
+    type: group
+    extract: false
+    start: 0x1F590A0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o38
+    exclusive_ram_id: overlay_38
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F590A0, c, overlay_38]
+
+  - name: o38_data
+    type: group
+    extract: false
+    start: 0x1F59190
+    vram: 0x0
+    dir: overlays/o38
+    exclusive_ram_id: o38_data
+    subsegments:
+      - [0x1F59190, .data, overlay_38]
+
+  - name: o38_reloc
+    type: group
+    start: 0x1F591E0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o38
+    exclusive_ram_id: o38_reloc
+    subsegments:
+      - [0x1F591E0, bin, overlay_38_reloc]
+      - [0x1F59218, bin, overlay_38_secondary_reloc]
+
+  - name: overlay_39
+    type: group
+    extract: false
+    start: 0x1F59238
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o39
+    exclusive_ram_id: overlay_39
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F59238, c, overlay_39]
+
+  - name: o39_data
+    type: group
+    extract: false
+    start: 0x1F597A8
+    vram: 0x0
+    dir: overlays/o39
+    exclusive_ram_id: o39_data
+    subsegments:
+      - [0x1F597A8, .data, overlay_39]
+
+  - name: o39_pool
+    type: group
+    extract: false
+    start: 0x1F599E8
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o39
+    exclusive_ram_id: o39_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_39 }
+
+  - name: o39_reloc
+    type: group
+    start: 0x1F599E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o39
+    exclusive_ram_id: o39_reloc
+    subsegments:
+      - [0x1F599E8, bin, overlay_39_reloc]
+      - [0x1F59A08, bin, overlay_39_secondary_reloc]
+
+  - name: overlay_40
+    type: group
+    extract: false
+    start: 0x1F59BC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o40
+    exclusive_ram_id: overlay_40
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F59BC0, c, overlay_40]
+
+  - name: o40_data
+    type: group
+    extract: false
+    start: 0x1F5C090
+    vram: 0x0
+    dir: overlays/o40
+    exclusive_ram_id: o40_data
+    subsegments:
+      - [0x1F5C090, .data, overlay_40]
+
+  - name: o40_rodata
+    type: group
+    extract: false
+    start: 0x1F5C0D0
+    vram: 0x0
+    dir: overlays/o40
+    exclusive_ram_id: o40_rodata
+    subsegments:
+      - [0x1F5C0D0, .rodata, overlay_40]
+
+  - name: o40_pool
+    type: group
+    extract: false
+    start: 0x1F5C120
+    vram: 0x0
+    bss_size: 0x60
+    dir: overlays/o40
+    exclusive_ram_id: o40_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_40 }
+
+  - name: o40_reloc
+    type: group
+    start: 0x1F5C120
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o40
+    exclusive_ram_id: o40_reloc
+    subsegments:
+      - [0x1F5C120, bin, overlay_40_reloc]
+      - [0x1F5C870, bin, overlay_40_secondary_reloc]
+
+  - name: overlay_41
+    type: group
+    extract: false
+    start: 0x1F5D358
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o41
+    exclusive_ram_id: overlay_41
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F5D358, c, overlay_41]
+
+  - name: o41_data
+    type: group
+    extract: false
+    start: 0x1F5E8C8
+    vram: 0x0
+    dir: overlays/o41
+    exclusive_ram_id: o41_data
+    subsegments:
+      - [0x1F5E8C8, .data, overlay_41]
+
+  - name: o41_rodata
+    type: group
+    extract: false
+    start: 0x1F5E9C8
+    vram: 0x0
+    dir: overlays/o41
+    exclusive_ram_id: o41_rodata
+    subsegments:
+      - [0x1F5E9C8, .rodata, overlay_41]
+
+  - name: o41_pool
+    type: group
+    extract: false
+    start: 0x1F5EA28
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o41
+    exclusive_ram_id: o41_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_41 }
+
+  - name: o41_reloc
+    type: group
+    start: 0x1F5EA28
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o41
+    exclusive_ram_id: o41_reloc
+    subsegments:
+      - [0x1F5EA28, bin, overlay_41_reloc]
+      - [0x1F5EC00, bin, overlay_41_secondary_reloc]
+
+  - name: overlay_42
+    type: group
+    extract: false
+    start: 0x1F5F0C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o42
+    exclusive_ram_id: overlay_42
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F5F0C8, c, overlay_42]
+
+  - name: o42_data
+    type: group
+    extract: false
+    start: 0x1F61D68
+    vram: 0x0
+    dir: overlays/o42
+    exclusive_ram_id: o42_data
+    subsegments:
+      - [0x1F61D68, .data, overlay_42]
+
+  - name: o42_rodata
+    type: group
+    extract: false
+    start: 0x1F61F18
+    vram: 0x0
+    dir: overlays/o42
+    exclusive_ram_id: o42_rodata
+    subsegments:
+      - [0x1F61F18, .rodata, overlay_42]
+
+  - name: o42_pool
+    type: group
+    extract: false
+    start: 0x1F61FD8
+    vram: 0x0
+    bss_size: 0x2000
+    dir: overlays/o42
+    exclusive_ram_id: o42_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_42 }
+
+  - name: o42_reloc
+    type: group
+    start: 0x1F61FD8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o42
+    exclusive_ram_id: o42_reloc
+    subsegments:
+      - [0x1F61FD8, bin, overlay_42_reloc]
+      - [0x1F62570, bin, overlay_42_secondary_reloc]
+
+  - name: overlay_43
+    type: group
+    extract: false
+    start: 0x1F63450
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o43
+    exclusive_ram_id: overlay_43
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F63450, c, overlay_43]
+
+  - name: o43_data
+    type: group
+    extract: false
+    start: 0x1F63850
+    vram: 0x0
+    dir: overlays/o43
+    exclusive_ram_id: o43_data
+    subsegments:
+      - [0x1F63850, .data, overlay_43]
+
+  - name: o43_reloc
+    type: group
+    start: 0x1F63B30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o43
+    exclusive_ram_id: o43_reloc
+    subsegments:
+      - [0x1F63B30, bin, overlay_43_reloc]
+      - [0x1F63BC0, bin, overlay_43_secondary_reloc]
+
+  - name: overlay_44
+    type: group
+    extract: false
+    start: 0x1F63BE0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o44
+    exclusive_ram_id: overlay_44
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F63BE0, c, overlay_44]
+
+  - name: o44_rodata
+    type: group
+    extract: false
+    start: 0x1F64720
+    vram: 0x0
+    dir: overlays/o44
+    exclusive_ram_id: o44_rodata
+    subsegments:
+      - [0x1F64720, .rodata, overlay_44]
+
+  - name: o44_pool
+    type: group
+    extract: false
+    start: 0x1F64830
+    vram: 0x0
+    bss_size: 0x5F0
+    dir: overlays/o44
+    exclusive_ram_id: o44_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_44 }
+
+  - name: o44_reloc
+    type: group
+    start: 0x1F64830
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o44
+    exclusive_ram_id: o44_reloc
+    subsegments:
+      - [0x1F64830, bin, overlay_44_reloc]
+      - [0x1F64890, bin, overlay_44_secondary_reloc]
+
+  - name: overlay_45
+    type: code
+    start: 0x1F64968
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o45
+    exclusive_ram_id: overlay_45
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F64968, c, overlay_45]
+      - [0x1F64AD8, bin, overlay_45_reloc]
+
+  - name: overlay_46
+    type: group
+    extract: false
+    start: 0x1F64B78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o46
+    exclusive_ram_id: overlay_46
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F64B78, c, overlay_46]
+
+  - name: o46_data
+    type: group
+    extract: false
+    start: 0x1F654C8
+    vram: 0x0
+    dir: overlays/o46
+    exclusive_ram_id: o46_data
+    subsegments:
+      - [0x1F654C8, .data, overlay_46]
+
+  - name: o46_reloc
+    type: group
+    start: 0x1F654F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o46
+    exclusive_ram_id: o46_reloc
+    subsegments:
+      - [0x1F654F8, bin, overlay_46_reloc]
+      - [0x1F65750, bin, overlay_46_secondary_reloc]
+
+  - name: overlay_47
+    type: group
+    extract: false
+    start: 0x1F65768
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o47
+    exclusive_ram_id: overlay_47
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F65768, c, overlay_47]
+
+  - name: o47_data
+    type: group
+    extract: false
+    start: 0x1F67D08
+    vram: 0x0
+    dir: overlays/o47
+    exclusive_ram_id: o47_data
+    subsegments:
+      - [0x1F67D08, .data, overlay_47]
+
+  - name: o47_rodata
+    type: group
+    extract: false
+    start: 0x1F67D38
+    vram: 0x0
+    dir: overlays/o47
+    exclusive_ram_id: o47_rodata
+    subsegments:
+      - [0x1F67D38, .rodata, overlay_47]
+
+  - name: o47_pool
+    type: group
+    extract: false
+    start: 0x1F67E48
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o47
+    exclusive_ram_id: o47_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_47 }
+
+  - name: o47_reloc
+    type: group
+    start: 0x1F67E48
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o47
+    exclusive_ram_id: o47_reloc
+    subsegments:
+      - [0x1F67E48, bin, overlay_47_reloc]
+      - [0x1F68040, bin, overlay_47_secondary_reloc]
+
+  - name: overlay_48
+    type: group
+    extract: false
+    start: 0x1F68508
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o48
+    exclusive_ram_id: overlay_48
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F68508, c, overlay_48]
+
+  - name: o48_data
+    type: group
+    extract: false
+    start: 0x1F68C58
+    vram: 0x0
+    dir: overlays/o48
+    exclusive_ram_id: o48_data
+    subsegments:
+      - [0x1F68C58, .data, overlay_48]
+
+  - name: o48_pool
+    type: group
+    extract: false
+    start: 0x1F68C68
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o48
+    exclusive_ram_id: o48_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_48 }
+
+  - name: o48_reloc
+    type: group
+    start: 0x1F68C68
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o48
+    exclusive_ram_id: o48_reloc
+    subsegments:
+      - [0x1F68C68, bin, overlay_48_reloc]
+      - [0x1F68D48, bin, overlay_48_secondary_reloc]
+
+  - name: overlay_49
+    type: group
+    extract: false
+    start: 0x1F68E78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o49
+    exclusive_ram_id: overlay_49
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F68E78, c, overlay_49]
+
+  - name: o49_data
+    type: group
+    extract: false
+    start: 0x1F69A48
+    vram: 0x0
+    dir: overlays/o49
+    exclusive_ram_id: o49_data
+    subsegments:
+      - [0x1F69A48, .data, overlay_49]
+
+  - name: o49_rodata
+    type: group
+    extract: false
+    start: 0x1F69A88
+    vram: 0x0
+    dir: overlays/o49
+    exclusive_ram_id: o49_rodata
+    subsegments:
+      - [0x1F69A88, .rodata, overlay_49]
+
+  - name: o49_pool
+    type: group
+    extract: false
+    start: 0x1F69A98
+    vram: 0x0
+    bss_size: 0xA0
+    dir: overlays/o49
+    exclusive_ram_id: o49_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_49 }
+
+  - name: o49_reloc
+    type: group
+    start: 0x1F69A98
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o49
+    exclusive_ram_id: o49_reloc
+    subsegments:
+      - [0x1F69A98, bin, overlay_49_reloc]
+      - [0x1F69AB8, bin, overlay_49_secondary_reloc]
+
+  - name: overlay_50
+    type: group
+    extract: false
+    start: 0x1F69CA8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o50
+    exclusive_ram_id: overlay_50
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F69CA8, c, overlay_50]
+
+  - name: o50_data
+    type: group
+    extract: false
+    start: 0x1F6B7C8
+    vram: 0x0
+    dir: overlays/o50
+    exclusive_ram_id: o50_data
+    subsegments:
+      - [0x1F6B7C8, .data, overlay_50]
+
+  - name: o50_rodata
+    type: group
+    extract: false
+    start: 0x1F6BF58
+    vram: 0x0
+    dir: overlays/o50
+    exclusive_ram_id: o50_rodata
+    subsegments:
+      - [0x1F6BF58, .rodata, overlay_50]
+
+  - name: o50_pool
+    type: group
+    extract: false
+    start: 0x1F6C028
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o50
+    exclusive_ram_id: o50_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_50 }
+
+  - name: o50_reloc
+    type: group
+    start: 0x1F6C028
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o50
+    exclusive_ram_id: o50_reloc
+    subsegments:
+      - [0x1F6C028, bin, overlay_50_reloc]
+      - [0x1F6C2C8, bin, overlay_50_secondary_reloc]
+
+  - name: overlay_51
+    type: group
+    extract: false
+    start: 0x1F6C780
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o51
+    exclusive_ram_id: overlay_51
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F6C780, c, overlay_51]
+
+  - name: o51_data
+    type: group
+    extract: false
+    start: 0x1F6DF60
+    vram: 0x0
+    dir: overlays/o51
+    exclusive_ram_id: o51_data
+    subsegments:
+      - [0x1F6DF60, .data, overlay_51]
+
+  - name: o51_rodata
+    type: group
+    extract: false
+    start: 0x1F6E460
+    vram: 0x0
+    dir: overlays/o51
+    exclusive_ram_id: o51_rodata
+    subsegments:
+      - [0x1F6E460, .rodata, overlay_51]
+
+  - name: o51_pool
+    type: group
+    extract: false
+    start: 0x1F6E4E0
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o51
+    exclusive_ram_id: o51_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_51 }
+
+  - name: o51_reloc
+    type: group
+    start: 0x1F6E4E0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o51
+    exclusive_ram_id: o51_reloc
+    subsegments:
+      - [0x1F6E4E0, bin, overlay_51_reloc]
+      - [0x1F6E760, bin, overlay_51_secondary_reloc]
+
+  - name: overlay_52
+    type: group
+    extract: false
+    start: 0x1F6EA48
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o52
+    exclusive_ram_id: overlay_52
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F6EA48, c, overlay_52]
+
+  - name: o52_data
+    type: group
+    extract: false
+    start: 0x1F70568
+    vram: 0x0
+    dir: overlays/o52
+    exclusive_ram_id: o52_data
+    subsegments:
+      - [0x1F70568, .data, overlay_52]
+
+  - name: o52_rodata
+    type: group
+    extract: false
+    start: 0x1F70DA8
+    vram: 0x0
+    dir: overlays/o52
+    exclusive_ram_id: o52_rodata
+    subsegments:
+      - [0x1F70DA8, .rodata, overlay_52]
+
+  - name: o52_pool
+    type: group
+    extract: false
+    start: 0x1F70E88
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o52
+    exclusive_ram_id: o52_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_52 }
+
+  - name: o52_reloc
+    type: group
+    start: 0x1F70E88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o52
+    exclusive_ram_id: o52_reloc
+    subsegments:
+      - [0x1F70E88, bin, overlay_52_reloc]
+      - [0x1F71128, bin, overlay_52_secondary_reloc]
+
+  - name: overlay_53
+    type: group
+    extract: false
+    start: 0x1F71630
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o53
+    exclusive_ram_id: overlay_53
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F71630, c, overlay_53]
+
+  - name: o53_data
+    type: group
+    extract: false
+    start: 0x1F74A10
+    vram: 0x0
+    dir: overlays/o53
+    exclusive_ram_id: o53_data
+    subsegments:
+      - [0x1F74A10, .data, overlay_53]
+
+  - name: o53_rodata
+    type: group
+    extract: false
+    start: 0x1F74D40
+    vram: 0x0
+    dir: overlays/o53
+    exclusive_ram_id: o53_rodata
+    subsegments:
+      - [0x1F74D40, .rodata, overlay_53]
+
+  - name: o53_pool
+    type: group
+    extract: false
+    start: 0x1F74E50
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o53
+    exclusive_ram_id: o53_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_53 }
+
+  - name: o53_reloc
+    type: group
+    start: 0x1F74E50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o53
+    exclusive_ram_id: o53_reloc
+    subsegments:
+      - [0x1F74E50, bin, overlay_53_reloc]
+      - [0x1F754C0, bin, overlay_53_secondary_reloc]
+
+  - name: overlay_54
+    type: group
+    extract: false
+    start: 0x1F75A48
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o54
+    exclusive_ram_id: overlay_54
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F75A48, c, overlay_54]
+
+  - name: o54_data
+    type: group
+    extract: false
+    start: 0x1F761E8
+    vram: 0x0
+    dir: overlays/o54
+    exclusive_ram_id: o54_data
+    subsegments:
+      - [0x1F761E8, .data, overlay_54]
+
+  - name: o54_rodata
+    type: group
+    extract: false
+    start: 0x1F764C8
+    vram: 0x0
+    dir: overlays/o54
+    exclusive_ram_id: o54_rodata
+    subsegments:
+      - [0x1F764C8, .rodata, overlay_54]
+
+  - name: o54_reloc
+    type: group
+    start: 0x1F764D8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o54
+    exclusive_ram_id: o54_reloc
+    subsegments:
+      - [0x1F764D8, bin, overlay_54_reloc]
+      - [0x1F765A8, bin, overlay_54_secondary_reloc]
+
+  - name: overlay_55
+    type: group
+    extract: false
+    start: 0x1F765F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o55
+    exclusive_ram_id: overlay_55
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F765F8, c, overlay_55]
+
+  - name: o55_data
+    type: group
+    extract: false
+    start: 0x1F77178
+    vram: 0x0
+    dir: overlays/o55
+    exclusive_ram_id: o55_data
+    subsegments:
+      - [0x1F77178, .data, overlay_55]
+
+  - name: o55_reloc
+    type: group
+    start: 0x1F771C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o55
+    exclusive_ram_id: o55_reloc
+    subsegments:
+      - [0x1F771C8, bin, overlay_55_reloc]
+      - [0x1F77248, bin, overlay_55_secondary_reloc]
+
+  - name: overlay_57
+    type: group
+    extract: false
+    start: 0x1F77270
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o57
+    exclusive_ram_id: overlay_57
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F77270, c, overlay_57]
+
+  - name: o57_data
+    type: group
+    extract: false
+    start: 0x1F77C10
+    vram: 0x0
+    dir: overlays/o57
+    exclusive_ram_id: o57_data
+    subsegments:
+      - [0x1F77C10, .data, overlay_57]
+
+  - name: o57_rodata
+    type: group
+    extract: false
+    start: 0x1F77C70
+    vram: 0x0
+    dir: overlays/o57
+    exclusive_ram_id: o57_rodata
+    subsegments:
+      - [0x1F77C70, .rodata, overlay_57]
+
+  - name: o57_reloc
+    type: group
+    start: 0x1F77CB0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o57
+    exclusive_ram_id: o57_reloc
+    subsegments:
+      - [0x1F77CB0, bin, overlay_57_reloc]
+      - [0x1F77DC8, bin, overlay_57_secondary_reloc]
+
+  - name: overlay_58
+    type: group
+    extract: false
+    start: 0x1F782B0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o58
+    exclusive_ram_id: overlay_58
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F782B0, c, overlay_58]
+
+  - name: o58_data
+    type: group
+    extract: false
+    start: 0x1F79300
+    vram: 0x0
+    dir: overlays/o58
+    exclusive_ram_id: o58_data
+    subsegments:
+      - [0x1F79300, .data, overlay_58]
+
+  - name: o58_rodata
+    type: group
+    extract: false
+    start: 0x1F79470
+    vram: 0x0
+    dir: overlays/o58
+    exclusive_ram_id: o58_rodata
+    subsegments:
+      - [0x1F79470, .rodata, overlay_58]
+
+  - name: o58_pool
+    type: group
+    extract: false
+    start: 0x1F794D0
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o58
+    exclusive_ram_id: o58_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_58 }
+
+  - name: o58_reloc
+    type: group
+    start: 0x1F794D0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o58
+    exclusive_ram_id: o58_reloc
+    subsegments:
+      - [0x1F794D0, bin, overlay_58_reloc]
+      - [0x1F79880, bin, overlay_58_secondary_reloc]
+
+  - name: overlay_59
+    type: group
+    extract: false
+    start: 0x1F79D50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o59
+    exclusive_ram_id: overlay_59
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F79D50, c, overlay_59]
+
+  - name: o59_data
+    type: group
+    extract: false
+    start: 0x1F7A2C0
+    vram: 0x0
+    dir: overlays/o59
+    exclusive_ram_id: o59_data
+    subsegments:
+      - [0x1F7A2C0, .data, overlay_59]
+
+  - name: o59_rodata
+    type: group
+    extract: false
+    start: 0x1F7A4E0
+    vram: 0x0
+    dir: overlays/o59
+    exclusive_ram_id: o59_rodata
+    subsegments:
+      - [0x1F7A4E0, .rodata, overlay_59]
+
+  - name: o59_pool
+    type: group
+    extract: false
+    start: 0x1F7A910
+    vram: 0x0
+    bss_size: 0x50
+    dir: overlays/o59
+    exclusive_ram_id: o59_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_59 }
+
+  - name: o59_reloc
+    type: group
+    start: 0x1F7A910
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o59
+    exclusive_ram_id: o59_reloc
+    subsegments:
+      - [0x1F7A910, bin, overlay_59_reloc]
+      - [0x1F7A960, bin, overlay_59_secondary_reloc]
+
+  - name: overlay_60
+    type: group
+    extract: false
+    start: 0x1F7ADE0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o60
+    exclusive_ram_id: overlay_60
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F7ADE0, c, overlay_60]
+
+  - name: o60_data
+    type: group
+    extract: false
+    start: 0x1F7ADF0
+    vram: 0x0
+    dir: overlays/o60
+    exclusive_ram_id: o60_data
+    subsegments:
+      - [0x1F7ADF0, .data, overlay_60]
+
+  - name: o60_reloc
+    type: group
+    start: 0x1F7B780
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o60
+    exclusive_ram_id: o60_reloc
+    subsegments:
+      - [0x1F7B780, bin, overlay_60_secondary_reloc]
+
+  - name: overlay_61
+    type: group
+    extract: false
+    start: 0x1F7B850
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o61
+    exclusive_ram_id: overlay_61
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F7B850, c, overlay_61]
+
+  - name: o61_data
+    type: group
+    extract: false
+    start: 0x1F7E7F0
+    vram: 0x0
+    dir: overlays/o61
+    exclusive_ram_id: o61_data
+    subsegments:
+      - [0x1F7E7F0, .data, overlay_61]
+
+  - name: o61_rodata
+    type: group
+    extract: false
+    start: 0x1F7EE20
+    vram: 0x0
+    dir: overlays/o61
+    exclusive_ram_id: o61_rodata
+    subsegments:
+      - [0x1F7EE20, .rodata, overlay_61]
+
+  - name: o61_pool
+    type: group
+    extract: false
+    start: 0x1F7EE50
+    vram: 0x0
+    bss_size: 0x1D0
+    dir: overlays/o61
+    exclusive_ram_id: o61_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_61 }
+
+  - name: o61_reloc
+    type: group
+    start: 0x1F7EE50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o61
+    exclusive_ram_id: o61_reloc
+    subsegments:
+      - [0x1F7EE50, bin, overlay_61_reloc]
+      - [0x1F7F880, bin, overlay_61_secondary_reloc]
+
+  - name: overlay_62
+    type: group
+    extract: false
+    start: 0x1F7FCE0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o62
+    exclusive_ram_id: overlay_62
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F7FCE0, c, overlay_62]
+
+  - name: o62_data
+    type: group
+    extract: false
+    start: 0x1F824A0
+    vram: 0x0
+    dir: overlays/o62
+    exclusive_ram_id: o62_data
+    subsegments:
+      - [0x1F824A0, .data, overlay_62]
+
+  - name: o62_rodata
+    type: group
+    extract: false
+    start: 0x1F825D0
+    vram: 0x0
+    dir: overlays/o62
+    exclusive_ram_id: o62_rodata
+    subsegments:
+      - [0x1F825D0, .rodata, overlay_62]
+
+  - name: o62_pool
+    type: group
+    extract: false
+    start: 0x1F82680
+    vram: 0x0
+    bss_size: 0xE0
+    dir: overlays/o62
+    exclusive_ram_id: o62_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_62 }
+
+  - name: o62_reloc
+    type: group
+    start: 0x1F82680
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o62
+    exclusive_ram_id: o62_reloc
+    subsegments:
+      - [0x1F82680, bin, overlay_62_reloc]
+      - [0x1F83610, bin, overlay_62_secondary_reloc]
+
+  - name: overlay_63
+    type: group
+    extract: false
+    start: 0x1F84448
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o63
+    exclusive_ram_id: overlay_63
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F84448, c, overlay_63]
+
+  - name: o63_data
+    type: group
+    extract: false
+    start: 0x1F850A8
+    vram: 0x0
+    dir: overlays/o63
+    exclusive_ram_id: o63_data
+    subsegments:
+      - [0x1F850A8, .data, overlay_63]
+
+  - name: o63_rodata
+    type: group
+    extract: false
+    start: 0x1F852E8
+    vram: 0x0
+    dir: overlays/o63
+    exclusive_ram_id: o63_rodata
+    subsegments:
+      - [0x1F852E8, .rodata, overlay_63]
+
+  - name: o63_pool
+    type: group
+    extract: false
+    start: 0x1F85308
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o63
+    exclusive_ram_id: o63_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_63 }
+
+  - name: o63_reloc
+    type: group
+    start: 0x1F85308
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o63
+    exclusive_ram_id: o63_reloc
+    subsegments:
+      - [0x1F85308, bin, overlay_63_reloc]
+      - [0x1F85670, bin, overlay_63_secondary_reloc]
+
+  - name: overlay_64
+    type: group
+    extract: false
+    start: 0x1F85A18
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o64
+    exclusive_ram_id: overlay_64
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F85A18, c, overlay_64]
+
+  - name: o64_data
+    type: group
+    extract: false
+    start: 0x1F86678
+    vram: 0x0
+    dir: overlays/o64
+    exclusive_ram_id: o64_data
+    subsegments:
+      - [0x1F86678, .data, overlay_64]
+
+  - name: o64_rodata
+    type: group
+    extract: false
+    start: 0x1F86778
+    vram: 0x0
+    dir: overlays/o64
+    exclusive_ram_id: o64_rodata
+    subsegments:
+      - [0x1F86778, .rodata, overlay_64]
+
+  - name: o64_reloc
+    type: group
+    start: 0x1F86788
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o64
+    exclusive_ram_id: o64_reloc
+    subsegments:
+      - [0x1F86788, bin, overlay_64_reloc]
+      - [0x1F867E0, bin, overlay_64_secondary_reloc]
+
+  - name: overlay_65
+    type: group
+    extract: false
+    start: 0x1F86838
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o65
+    exclusive_ram_id: overlay_65
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F86838, c, overlay_65]
+
+  - name: o65_data
+    type: group
+    extract: false
+    start: 0x1F86ED8
+    vram: 0x0
+    dir: overlays/o65
+    exclusive_ram_id: o65_data
+    subsegments:
+      - [0x1F86ED8, .data, overlay_65]
+
+  - name: o65_reloc
+    type: group
+    start: 0x1F86EE8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o65
+    exclusive_ram_id: o65_reloc
+    subsegments:
+      - [0x1F86EE8, bin, overlay_65_reloc]
+      - [0x1F86F38, bin, overlay_65_secondary_reloc]
+
+  - name: overlay_66
+    type: code
+    start: 0x1F86F88
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o66
+    exclusive_ram_id: overlay_66
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F86F88, c, overlay_66]
+      - [0x1F87978, bin, overlay_66_reloc]
+      - [0x1F879F0, bin, overlay_66_secondary_reloc]
+
+  - name: overlay_67
+    type: group
+    extract: false
+    start: 0x1F879F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o67
+    exclusive_ram_id: overlay_67
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F879F8, c, overlay_67]
+
+  - name: o67_data
+    type: group
+    extract: false
+    start: 0x1F8BE28
+    vram: 0x0
+    dir: overlays/o67
+    exclusive_ram_id: o67_data
+    subsegments:
+      - [0x1F8BE28, .data, overlay_67]
+
+  - name: o67_rodata
+    type: group
+    extract: false
+    start: 0x1F8C6F8
+    vram: 0x0
+    dir: overlays/o67
+    exclusive_ram_id: o67_rodata
+    subsegments:
+      - [0x1F8C6F8, .rodata, overlay_67]
+
+  - name: o67_reloc
+    type: group
+    start: 0x1F8C878
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o67
+    exclusive_ram_id: o67_reloc
+    subsegments:
+      - [0x1F8C878, bin, overlay_67_reloc]
+      - [0x1F8CDE8, bin, overlay_67_secondary_reloc]
+
+  - name: overlay_68
+    type: code
+    start: 0x1F8D530
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o68
+    exclusive_ram_id: overlay_68
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1F8D530, c, overlay_68]
+      - { type: .data, name: overlay_68, extract: false, linker_entry: false }
+      - { type: .rodata, name: overlay_68, extract: false, linker_entry: false }
+      - { type: .bss, name: overlay_68, extract: false, linker_entry: false }
+
+  - name: mizar_data
+    type: group
+    extract: false
+    start: 0x1F9E8D0
+    vram: 0x0
+    dir: overlays/o68
+    exclusive_ram_id: mizar_data
+    subsegments:
+      - [0x1F9E8D0, .data, overlay_68]
+
+  - name: mizar_rodata
+    type: group
+    extract: false
+    start: 0x1F9FC60
+    vram: 0x0
+    dir: overlays/o68
+    exclusive_ram_id: mizar_rodata
+    subsegments:
+      - [0x1F9FC60, .rodata, overlay_68]
+
+  - name: mizar_pool
+    type: group
+    extract: false
+    start: 0x1F9FF60
+    vram: 0x0
+    bss_size: 0xD30
+    dir: overlays/o68
+    exclusive_ram_id: mizar_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_68 }
+
+  - name: mizar_reloc
+    type: group
+    start: 0x1F9FF60
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o68
+    exclusive_ram_id: mizar_reloc
+    subsegments:
+      - [0x1F9FF60, bin, overlay_68_reloc]
+      - [0x1FA0E40, bin, overlay_68_secondary_reloc]
+
+  - name: overlay_69
+    type: group
+    extract: false
+    start: 0x1FA34E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o69
+    exclusive_ram_id: overlay_69
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA34E8, c, overlay_69]
+
+  - name: o69_data
+    type: group
+    extract: false
+    start: 0x1FA5088
+    vram: 0x0
+    dir: overlays/o69
+    exclusive_ram_id: o69_data
+    subsegments:
+      - [0x1FA5088, .data, overlay_69]
+
+  - name: o69_rodata
+    type: group
+    extract: false
+    start: 0x1FA5498
+    vram: 0x0
+    dir: overlays/o69
+    exclusive_ram_id: o69_rodata
+    subsegments:
+      - [0x1FA5498, .rodata, overlay_69]
+
+  - name: o69_pool
+    type: group
+    extract: false
+    start: 0x1FA54E8
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o69
+    exclusive_ram_id: o69_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_69 }
+
+  - name: o69_reloc
+    type: group
+    start: 0x1FA54E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o69
+    exclusive_ram_id: o69_reloc
+    subsegments:
+      - [0x1FA54E8, bin, overlay_69_reloc]
+      - [0x1FA58C0, bin, overlay_69_secondary_reloc]
+
+  - name: overlay_70
+    type: code
+    start: 0x1FA5BD8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o70
+    exclusive_ram_id: overlay_70
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA5BD8, c, overlay_70]
+      - [0x1FA5CA8, bin, overlay_70_reloc]
+
+  - name: overlay_71
+    type: code
+    start: 0x1FA5CD0
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o71
+    exclusive_ram_id: overlay_71
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA5CD0, c, overlay_71]
+      - [0x1FA5D40, bin, overlay_71_reloc]
+
+  - name: overlay_72
+    type: group
+    extract: false
+    start: 0x1FA5D68
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o72
+    exclusive_ram_id: overlay_72
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA5D68, c, overlay_72]
+
+  - name: o72_data
+    type: group
+    extract: false
+    start: 0x1FA61E8
+    vram: 0x0
+    dir: overlays/o72
+    exclusive_ram_id: o72_data
+    subsegments:
+      - [0x1FA61E8, .data, overlay_72]
+
+  - name: o72_reloc
+    type: group
+    start: 0x1FA61F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o72
+    exclusive_ram_id: o72_reloc
+    subsegments:
+      - [0x1FA61F8, bin, overlay_72_reloc]
+      - [0x1FA6280, bin, overlay_72_secondary_reloc]
+
+  - name: overlay_73
+    type: group
+    extract: false
+    start: 0x1FA6290
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o73
+    exclusive_ram_id: overlay_73
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA6290, c, overlay_73]
+
+  - name: o73_data
+    type: group
+    extract: false
+    start: 0x1FA69F0
+    vram: 0x0
+    dir: overlays/o73
+    exclusive_ram_id: o73_data
+    subsegments:
+      - [0x1FA69F0, .data, overlay_73]
+
+  - name: o73_reloc
+    type: group
+    start: 0x1FA6DC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o73
+    exclusive_ram_id: o73_reloc
+    subsegments:
+      - [0x1FA6DC0, bin, overlay_73_reloc]
+      - [0x1FA6E30, bin, overlay_73_secondary_reloc]
+
+  - name: overlay_74
+    type: group
+    extract: false
+    start: 0x1FA6EB8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o74
+    exclusive_ram_id: overlay_74
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA6EB8, c, overlay_74]
+
+  - name: o74_rodata
+    type: group
+    extract: false
+    start: 0x1FA70F8
+    vram: 0x0
+    dir: overlays/o74
+    exclusive_ram_id: o74_rodata
+    subsegments:
+      - [0x1FA70F8, .rodata, overlay_74]
+
+  - name: o74_reloc
+    type: group
+    start: 0x1FA7108
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o74
+    exclusive_ram_id: o74_reloc
+    subsegments:
+      - [0x1FA7108, bin, overlay_74_reloc]
+      - [0x1FA7120, bin, overlay_74_secondary_reloc]
+
+  - name: overlay_75
+    type: group
+    extract: false
+    start: 0x1FA7130
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o75
+    exclusive_ram_id: overlay_75
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA7130, c, overlay_75]
+
+  - name: o75_data
+    type: group
+    extract: false
+    start: 0x1FA8510
+    vram: 0x0
+    dir: overlays/o75
+    exclusive_ram_id: o75_data
+    subsegments:
+      - [0x1FA8510, .data, overlay_75]
+
+  - name: o75_rodata
+    type: group
+    extract: false
+    start: 0x1FA8670
+    vram: 0x0
+    dir: overlays/o75
+    exclusive_ram_id: o75_rodata
+    subsegments:
+      - [0x1FA8670, .rodata, overlay_75]
+
+  - name: o75_pool
+    type: group
+    extract: false
+    start: 0x1FA8710
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o75
+    exclusive_ram_id: o75_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_75 }
+
+  - name: o75_reloc
+    type: group
+    start: 0x1FA8710
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o75
+    exclusive_ram_id: o75_reloc
+    subsegments:
+      - [0x1FA8710, bin, overlay_75_reloc]
+      - [0x1FA8998, bin, overlay_75_secondary_reloc]
+
+  - name: overlay_76
+    type: group
+    extract: false
+    start: 0x1FA8D18
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o76
+    exclusive_ram_id: overlay_76
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA8D18, c, overlay_76]
+
+  - name: o76_data
+    type: group
+    extract: false
+    start: 0x1FA9A28
+    vram: 0x0
+    dir: overlays/o76
+    exclusive_ram_id: o76_data
+    subsegments:
+      - [0x1FA9A28, .data, overlay_76]
+
+  - name: o76_rodata
+    type: group
+    extract: false
+    start: 0x1FA9BB8
+    vram: 0x0
+    dir: overlays/o76
+    exclusive_ram_id: o76_rodata
+    subsegments:
+      - [0x1FA9BB8, .rodata, overlay_76]
+
+  - name: o76_reloc
+    type: group
+    start: 0x1FA9BC8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o76
+    exclusive_ram_id: o76_reloc
+    subsegments:
+      - [0x1FA9BC8, bin, overlay_76_reloc]
+      - [0x1FA9C10, bin, overlay_76_secondary_reloc]
+
+  - name: overlay_77
+    type: group
+    extract: false
+    start: 0x1FA9CD8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o77
+    exclusive_ram_id: overlay_77
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FA9CD8, c, overlay_77]
+
+  - name: o77_rodata
+    type: group
+    extract: false
+    start: 0x1FAA518
+    vram: 0x0
+    dir: overlays/o77
+    exclusive_ram_id: o77_rodata
+    subsegments:
+      - [0x1FAA518, .rodata, overlay_77]
+
+  - name: o77_reloc
+    type: group
+    start: 0x1FAA548
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o77
+    exclusive_ram_id: o77_reloc
+    subsegments:
+      - [0x1FAA548, bin, overlay_77_reloc]
+      - [0x1FAA5B0, bin, overlay_77_secondary_reloc]
+
+  - name: overlay_78
+    type: code
+    start: 0x1FAA628
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o78
+    exclusive_ram_id: overlay_78
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FAA628, c, overlay_78]
+      - [0x1FAA6E8, bin, overlay_78_reloc]
+
+  - name: overlay_79
+    type: code
+    start: 0x1FAA700
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o79
+    exclusive_ram_id: overlay_79
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FAA700, c, overlay_79]
+      - [0x1FAA790, bin, overlay_79_reloc]
+
+  - name: overlay_80
+    type: group
+    extract: false
+    start: 0x1FAA798
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o80
+    exclusive_ram_id: overlay_80
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FAA798, c, overlay_80]
+
+  - name: o80_data
+    type: group
+    extract: false
+    start: 0x1FABC28
+    vram: 0x0
+    dir: overlays/o80
+    exclusive_ram_id: o80_data
+    subsegments:
+      - [0x1FABC28, .data, overlay_80]
+
+  - name: o80_rodata
+    type: group
+    extract: false
+    start: 0x1FABCD8
+    vram: 0x0
+    dir: overlays/o80
+    exclusive_ram_id: o80_rodata
+    subsegments:
+      - [0x1FABCD8, .rodata, overlay_80]
+
+  - name: o80_reloc
+    type: group
+    start: 0x1FABD28
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o80
+    exclusive_ram_id: o80_reloc
+    subsegments:
+      - [0x1FABD28, bin, overlay_80_reloc]
+      - [0x1FABDD0, bin, overlay_80_secondary_reloc]
+
+  - name: overlay_81
+    type: group
+    extract: false
+    start: 0x1FABF58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o81
+    exclusive_ram_id: overlay_81
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FABF58, c, overlay_81]
+
+  - name: o81_data
+    type: group
+    extract: false
+    start: 0x1FACB38
+    vram: 0x0
+    dir: overlays/o81
+    exclusive_ram_id: o81_data
+    subsegments:
+      - [0x1FACB38, .data, overlay_81]
+
+  - name: o81_rodata
+    type: group
+    extract: false
+    start: 0x1FACB68
+    vram: 0x0
+    dir: overlays/o81
+    exclusive_ram_id: o81_rodata
+    subsegments:
+      - [0x1FACB68, .rodata, overlay_81]
+
+  - name: o81_pool
+    type: group
+    extract: false
+    start: 0x1FACB78
+    vram: 0x0
+    bss_size: 0x60
+    dir: overlays/o81
+    exclusive_ram_id: o81_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_81 }
+
+  - name: o81_reloc
+    type: group
+    start: 0x1FACB78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o81
+    exclusive_ram_id: o81_reloc
+    subsegments:
+      - [0x1FACB78, bin, overlay_81_reloc]
+      - [0x1FACC20, bin, overlay_81_secondary_reloc]
+
+  - name: overlay_82
+    type: group
+    extract: false
+    start: 0x1FACD78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o82
+    exclusive_ram_id: overlay_82
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FACD78, c, overlay_82]
+
+  - name: o82_data
+    type: group
+    extract: false
+    start: 0x1FAE518
+    vram: 0x0
+    dir: overlays/o82
+    exclusive_ram_id: o82_data
+    subsegments:
+      - [0x1FAE518, .data, overlay_82]
+
+  - name: o82_rodata
+    type: group
+    extract: false
+    start: 0x1FAE568
+    vram: 0x0
+    dir: overlays/o82
+    exclusive_ram_id: o82_rodata
+    subsegments:
+      - [0x1FAE568, .rodata, overlay_82]
+
+  - name: o82_pool
+    type: group
+    extract: false
+    start: 0x1FAE668
+    vram: 0x0
+    bss_size: 0x30
+    dir: overlays/o82
+    exclusive_ram_id: o82_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_82 }
+
+  - name: o82_reloc
+    type: group
+    start: 0x1FAE668
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o82
+    exclusive_ram_id: o82_reloc
+    subsegments:
+      - [0x1FAE668, bin, overlay_82_reloc]
+      - [0x1FAE870, bin, overlay_82_secondary_reloc]
+
+  - name: overlay_83
+    type: group
+    extract: false
+    start: 0x1FAED70
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o83
+    exclusive_ram_id: overlay_83
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FAED70, c, overlay_83]
+
+  - name: o83_data
+    type: group
+    extract: false
+    start: 0x1FAFF70
+    vram: 0x0
+    dir: overlays/o83
+    exclusive_ram_id: o83_data
+    subsegments:
+      - [0x1FAFF70, .data, overlay_83]
+
+  - name: o83_rodata
+    type: group
+    extract: false
+    start: 0x1FAFF80
+    vram: 0x0
+    dir: overlays/o83
+    exclusive_ram_id: o83_rodata
+    subsegments:
+      - [0x1FAFF80, .rodata, overlay_83]
+
+  - name: o83_reloc
+    type: group
+    start: 0x1FAFFC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o83
+    exclusive_ram_id: o83_reloc
+    subsegments:
+      - [0x1FAFFC0, bin, overlay_83_reloc]
+      - [0x1FB0198, bin, overlay_83_secondary_reloc]
+
+  - name: overlay_84
+    type: code
+    start: 0x1FB02B8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o84
+    exclusive_ram_id: overlay_84
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB02B8, c, overlay_84]
+      - [0x1FB0388, bin, overlay_84_reloc]
+
+  - name: overlay_85
+    type: code
+    start: 0x1FB0390
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o85
+    exclusive_ram_id: overlay_85
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB0390, c, overlay_85]
+      - [0x1FB06C0, bin, overlay_85_reloc]
+
+  - name: overlay_86
+    type: group
+    extract: false
+    start: 0x1FB0740
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o86
+    exclusive_ram_id: overlay_86
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB0740, c, overlay_86]
+
+  - name: o86_data
+    type: group
+    extract: false
+    start: 0x1FB0D00
+    vram: 0x0
+    dir: overlays/o86
+    exclusive_ram_id: o86_data
+    subsegments:
+      - [0x1FB0D00, .data, overlay_86]
+
+  - name: o86_reloc
+    type: group
+    start: 0x1FB0D10
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o86
+    exclusive_ram_id: o86_reloc
+    subsegments:
+      - [0x1FB0D10, bin, overlay_86_reloc]
+      - [0x1FB0DB0, bin, overlay_86_secondary_reloc]
+
+  - name: overlay_87
+    type: group
+    extract: false
+    start: 0x1FB0DC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o87
+    exclusive_ram_id: overlay_87
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB0DC0, c, overlay_87]
+
+  - name: o87_data
+    type: group
+    extract: false
+    start: 0x1FB1FE0
+    vram: 0x0
+    dir: overlays/o87
+    exclusive_ram_id: o87_data
+    subsegments:
+      - [0x1FB1FE0, .data, overlay_87]
+
+  - name: o87_rodata
+    type: group
+    extract: false
+    start: 0x1FB2270
+    vram: 0x0
+    dir: overlays/o87
+    exclusive_ram_id: o87_rodata
+    subsegments:
+      - [0x1FB2270, .rodata, overlay_87]
+
+  - name: o87_reloc
+    type: group
+    start: 0x1FB2280
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o87
+    exclusive_ram_id: o87_reloc
+    subsegments:
+      - [0x1FB2280, bin, overlay_87_reloc]
+      - [0x1FB2380, bin, overlay_87_secondary_reloc]
+
+  - name: overlay_88
+    type: group
+    extract: false
+    start: 0x1FB24A8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o88
+    exclusive_ram_id: overlay_88
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB24A8, c, overlay_88]
+
+  - name: o88_rodata
+    type: group
+    extract: false
+    start: 0x1FB2798
+    vram: 0x0
+    dir: overlays/o88
+    exclusive_ram_id: o88_rodata
+    subsegments:
+      - [0x1FB2798, .rodata, overlay_88]
+
+  - name: o88_reloc
+    type: group
+    start: 0x1FB27B8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o88
+    exclusive_ram_id: o88_reloc
+    subsegments:
+      - [0x1FB27B8, bin, overlay_88_reloc]
+      - [0x1FB27E8, bin, overlay_88_secondary_reloc]
+
+  - name: overlay_89
+    type: group
+    extract: false
+    start: 0x1FB2838
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o89
+    exclusive_ram_id: overlay_89
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB2838, c, overlay_89]
+
+  - name: o89_data
+    type: group
+    extract: false
+    start: 0x1FB2C98
+    vram: 0x0
+    dir: overlays/o89
+    exclusive_ram_id: o89_data
+    subsegments:
+      - [0x1FB2C98, .data, overlay_89]
+
+  - name: o89_rodata
+    type: group
+    extract: false
+    start: 0x1FB2CA8
+    vram: 0x0
+    dir: overlays/o89
+    exclusive_ram_id: o89_rodata
+    subsegments:
+      - [0x1FB2CA8, .rodata, overlay_89]
+
+  - name: o89_reloc
+    type: group
+    start: 0x1FB2CB8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o89
+    exclusive_ram_id: o89_reloc
+    subsegments:
+      - [0x1FB2CB8, bin, overlay_89_reloc]
+      - [0x1FB2D10, bin, overlay_89_secondary_reloc]
+
+  - name: overlay_90
+    type: group
+    extract: false
+    start: 0x1FB2D20
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o90
+    exclusive_ram_id: overlay_90
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB2D20, c, overlay_90]
+
+  - name: o90_data
+    type: group
+    extract: false
+    start: 0x1FB3390
+    vram: 0x0
+    dir: overlays/o90
+    exclusive_ram_id: o90_data
+    subsegments:
+      - [0x1FB3390, .data, overlay_90]
+
+  - name: o90_rodata
+    type: group
+    extract: false
+    start: 0x1FB33F0
+    vram: 0x0
+    dir: overlays/o90
+    exclusive_ram_id: o90_rodata
+    subsegments:
+      - [0x1FB33F0, .rodata, overlay_90]
+
+  - name: o90_reloc
+    type: group
+    start: 0x1FB3410
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o90
+    exclusive_ram_id: o90_reloc
+    subsegments:
+      - [0x1FB3410, bin, overlay_90_reloc]
+      - [0x1FB3490, bin, overlay_90_secondary_reloc]
+
+  - name: overlay_91
+    type: group
+    extract: false
+    start: 0x1FB3558
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o91
+    exclusive_ram_id: overlay_91
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB3558, c, overlay_91]
+
+  - name: o91_data
+    type: group
+    extract: false
+    start: 0x1FB4478
+    vram: 0x0
+    dir: overlays/o91
+    exclusive_ram_id: o91_data
+    subsegments:
+      - [0x1FB4478, .data, overlay_91]
+
+  - name: o91_rodata
+    type: group
+    extract: false
+    start: 0x1FB4488
+    vram: 0x0
+    dir: overlays/o91
+    exclusive_ram_id: o91_rodata
+    subsegments:
+      - [0x1FB4488, .rodata, overlay_91]
+
+  - name: o91_reloc
+    type: group
+    start: 0x1FB44C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o91
+    exclusive_ram_id: o91_reloc
+    subsegments:
+      - [0x1FB44C8, bin, overlay_91_reloc]
+      - [0x1FB45A0, bin, overlay_91_secondary_reloc]
+
+  - name: overlay_92
+    type: group
+    extract: false
+    start: 0x1FB4698
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o92
+    exclusive_ram_id: overlay_92
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB4698, c, overlay_92]
+
+  - name: o92_data
+    type: group
+    extract: false
+    start: 0x1FB49C8
+    vram: 0x0
+    dir: overlays/o92
+    exclusive_ram_id: o92_data
+    subsegments:
+      - [0x1FB49C8, .data, overlay_92]
+
+  - name: o92_rodata
+    type: group
+    extract: false
+    start: 0x1FB49D8
+    vram: 0x0
+    dir: overlays/o92
+    exclusive_ram_id: o92_rodata
+    subsegments:
+      - [0x1FB49D8, .rodata, overlay_92]
+
+  - name: o92_reloc
+    type: group
+    start: 0x1FB49E8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o92
+    exclusive_ram_id: o92_reloc
+    subsegments:
+      - [0x1FB49E8, bin, overlay_92_reloc]
+      - [0x1FB4A10, bin, overlay_92_secondary_reloc]
+
+  - name: overlay_93
+    type: group
+    extract: false
+    start: 0x1FB4A40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o93
+    exclusive_ram_id: overlay_93
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB4A40, c, overlay_93]
+
+  - name: o93_data
+    type: group
+    extract: false
+    start: 0x1FB4CF0
+    vram: 0x0
+    dir: overlays/o93
+    exclusive_ram_id: o93_data
+    subsegments:
+      - [0x1FB4CF0, .data, overlay_93]
+
+  - name: o93_rodata
+    type: group
+    extract: false
+    start: 0x1FB4DB0
+    vram: 0x0
+    dir: overlays/o93
+    exclusive_ram_id: o93_rodata
+    subsegments:
+      - [0x1FB4DB0, .rodata, overlay_93]
+
+  - name: o93_reloc
+    type: group
+    start: 0x1FB4DC0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o93
+    exclusive_ram_id: o93_reloc
+    subsegments:
+      - [0x1FB4DC0, bin, overlay_93_reloc]
+      - [0x1FB4E20, bin, overlay_93_secondary_reloc]
+
+  - name: overlay_94
+    type: group
+    extract: false
+    start: 0x1FB4E40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o94
+    exclusive_ram_id: overlay_94
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB4E40, c, overlay_94]
+
+  - name: o94_rodata
+    type: group
+    extract: false
+    start: 0x1FB4F80
+    vram: 0x0
+    dir: overlays/o94
+    exclusive_ram_id: o94_rodata
+    subsegments:
+      - [0x1FB4F80, .rodata, overlay_94]
+
+  - name: o94_reloc
+    type: group
+    start: 0x1FB4FA0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o94
+    exclusive_ram_id: o94_reloc
+    subsegments:
+      - [0x1FB4FA0, bin, overlay_94_reloc]
+      - [0x1FB4FE0, bin, overlay_94_secondary_reloc]
+
+  - name: overlay_95
+    type: group
+    extract: false
+    start: 0x1FB5020
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o95
+    exclusive_ram_id: overlay_95
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB5020, c, overlay_95]
+
+  - name: o95_data
+    type: group
+    extract: false
+    start: 0x1FB6850
+    vram: 0x0
+    dir: overlays/o95
+    exclusive_ram_id: o95_data
+    subsegments:
+      - [0x1FB6850, .data, overlay_95]
+
+  - name: o95_rodata
+    type: group
+    extract: false
+    start: 0x1FB6870
+    vram: 0x0
+    dir: overlays/o95
+    exclusive_ram_id: o95_rodata
+    subsegments:
+      - [0x1FB6870, .rodata, overlay_95]
+
+  - name: o95_pool
+    type: group
+    extract: false
+    start: 0x1FB6890
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o95
+    exclusive_ram_id: o95_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_95 }
+
+  - name: o95_reloc
+    type: group
+    start: 0x1FB6890
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o95
+    exclusive_ram_id: o95_reloc
+    subsegments:
+      - [0x1FB6890, bin, overlay_95_reloc]
+      - [0x1FB6980, bin, overlay_95_secondary_reloc]
+
+  - name: overlay_96
+    type: group
+    extract: false
+    start: 0x1FB6A30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o96
+    exclusive_ram_id: overlay_96
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB6A30, c, overlay_96]
+
+  - name: o96_data
+    type: group
+    extract: false
+    start: 0x1FB7050
+    vram: 0x0
+    dir: overlays/o96
+    exclusive_ram_id: o96_data
+    subsegments:
+      - [0x1FB7050, .data, overlay_96]
+
+  - name: o96_rodata
+    type: group
+    extract: false
+    start: 0x1FB7060
+    vram: 0x0
+    dir: overlays/o96
+    exclusive_ram_id: o96_rodata
+    subsegments:
+      - [0x1FB7060, .rodata, overlay_96]
+
+  - name: o96_reloc
+    type: group
+    start: 0x1FB7070
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o96
+    exclusive_ram_id: o96_reloc
+    subsegments:
+      - [0x1FB7070, bin, overlay_96_reloc]
+      - [0x1FB7108, bin, overlay_96_secondary_reloc]
+
+  - name: overlay_97
+    type: group
+    extract: false
+    start: 0x1FB7138
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o97
+    exclusive_ram_id: overlay_97
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB7138, c, overlay_97]
+
+  - name: o97_data
+    type: group
+    extract: false
+    start: 0x1FB74F8
+    vram: 0x0
+    dir: overlays/o97
+    exclusive_ram_id: o97_data
+    subsegments:
+      - [0x1FB74F8, .data, overlay_97]
+
+  - name: o97_reloc
+    type: group
+    start: 0x1FB7508
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o97
+    exclusive_ram_id: o97_reloc
+    subsegments:
+      - [0x1FB7508, bin, overlay_97_reloc]
+      - [0x1FB7568, bin, overlay_97_secondary_reloc]
+
+  - name: overlay_98
+    type: code
+    start: 0x1FB7578
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o98
+    exclusive_ram_id: overlay_98
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB7578, c, overlay_98]
+      - [0x1FB75E8, bin, overlay_98_reloc]
+
+  - name: overlay_99
+    type: group
+    extract: false
+    start: 0x1FB7610
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o99
+    exclusive_ram_id: overlay_99
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB7610, c, overlay_99]
+
+  - name: o99_rodata
+    type: group
+    extract: false
+    start: 0x1FB7CE0
+    vram: 0x0
+    dir: overlays/o99
+    exclusive_ram_id: o99_rodata
+    subsegments:
+      - [0x1FB7CE0, .rodata, overlay_99]
+
+  - name: o99_reloc
+    type: group
+    start: 0x1FB7D20
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o99
+    exclusive_ram_id: o99_reloc
+    subsegments:
+      - [0x1FB7D20, bin, overlay_99_reloc]
+      - [0x1FB7DD8, bin, overlay_99_secondary_reloc]
+
+  - name: overlay_100
+    type: group
+    extract: false
+    start: 0x1FB7E88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o100
+    exclusive_ram_id: overlay_100
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB7E88, c, overlay_100]
+
+  - name: o100_data
+    type: group
+    extract: false
+    start: 0x1FB8178
+    vram: 0x0
+    dir: overlays/o100
+    exclusive_ram_id: o100_data
+    subsegments:
+      - [0x1FB8178, .data, overlay_100]
+
+  - name: o100_reloc
+    type: group
+    start: 0x1FB8188
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o100
+    exclusive_ram_id: o100_reloc
+    subsegments:
+      - [0x1FB8188, bin, overlay_100_reloc]
+      - [0x1FB81A8, bin, overlay_100_secondary_reloc]
+
+  - name: overlay_101
+    type: group
+    extract: false
+    start: 0x1FB81B8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o101
+    exclusive_ram_id: overlay_101
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB81B8, c, overlay_101]
+
+  - name: o101_data
+    type: group
+    extract: false
+    start: 0x1FB91F8
+    vram: 0x0
+    dir: overlays/o101
+    exclusive_ram_id: o101_data
+    subsegments:
+      - [0x1FB91F8, .data, overlay_101]
+
+  - name: o101_rodata
+    type: group
+    extract: false
+    start: 0x1FB9318
+    vram: 0x0
+    dir: overlays/o101
+    exclusive_ram_id: o101_rodata
+    subsegments:
+      - [0x1FB9318, .rodata, overlay_101]
+
+  - name: o101_reloc
+    type: group
+    start: 0x1FB9338
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o101
+    exclusive_ram_id: o101_reloc
+    subsegments:
+      - [0x1FB9338, bin, overlay_101_reloc]
+      - [0x1FB9448, bin, overlay_101_secondary_reloc]
+
+  - name: overlay_102
+    type: group
+    extract: false
+    start: 0x1FB94F0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o102
+    exclusive_ram_id: overlay_102
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB94F0, c, overlay_102]
+
+  - name: o102_data
+    type: group
+    extract: false
+    start: 0x1FB9D20
+    vram: 0x0
+    dir: overlays/o102
+    exclusive_ram_id: o102_data
+    subsegments:
+      - [0x1FB9D20, .data, overlay_102]
+
+  - name: o102_reloc
+    type: group
+    start: 0x1FB9D30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o102
+    exclusive_ram_id: o102_reloc
+    subsegments:
+      - [0x1FB9D30, bin, overlay_102_reloc]
+      - [0x1FB9DB8, bin, overlay_102_secondary_reloc]
+
+  - name: overlay_103
+    type: group
+    extract: false
+    start: 0x1FB9DD0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o103
+    exclusive_ram_id: overlay_103
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FB9DD0, c, overlay_103]
+
+  - name: o103_data
+    type: group
+    extract: false
+    start: 0x1FBA010
+    vram: 0x0
+    dir: overlays/o103
+    exclusive_ram_id: o103_data
+    subsegments:
+      - [0x1FBA010, .data, overlay_103]
+
+  - name: o103_rodata
+    type: group
+    extract: false
+    start: 0x1FBA020
+    vram: 0x0
+    dir: overlays/o103
+    exclusive_ram_id: o103_rodata
+    subsegments:
+      - [0x1FBA020, .rodata, overlay_103]
+
+  - name: o103_reloc
+    type: group
+    start: 0x1FBA030
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o103
+    exclusive_ram_id: o103_reloc
+    subsegments:
+      - [0x1FBA030, bin, overlay_103_reloc]
+      - [0x1FBA068, bin, overlay_103_secondary_reloc]
+
+  - name: overlay_104
+    type: group
+    extract: false
+    start: 0x1FBA098
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o104
+    exclusive_ram_id: overlay_104
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBA098, c, overlay_104]
+
+  - name: o104_data
+    type: group
+    extract: false
+    start: 0x1FBA738
+    vram: 0x0
+    dir: overlays/o104
+    exclusive_ram_id: o104_data
+    subsegments:
+      - [0x1FBA738, .data, overlay_104]
+
+  - name: o104_rodata
+    type: group
+    extract: false
+    start: 0x1FBA748
+    vram: 0x0
+    dir: overlays/o104
+    exclusive_ram_id: o104_rodata
+    subsegments:
+      - [0x1FBA748, .rodata, overlay_104]
+
+  - name: o104_reloc
+    type: group
+    start: 0x1FBA758
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o104
+    exclusive_ram_id: o104_reloc
+    subsegments:
+      - [0x1FBA758, bin, overlay_104_reloc]
+      - [0x1FBA800, bin, overlay_104_secondary_reloc]
+
+  - name: overlay_105
+    type: group
+    extract: false
+    start: 0x1FBA830
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o105
+    exclusive_ram_id: overlay_105
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBA830, c, overlay_105]
+
+  - name: o105_rodata
+    type: group
+    extract: false
+    start: 0x1FBC730
+    vram: 0x0
+    dir: overlays/o105
+    exclusive_ram_id: o105_rodata
+    subsegments:
+      - [0x1FBC730, .rodata, overlay_105]
+
+  - name: o105_reloc
+    type: group
+    start: 0x1FBC740
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o105
+    exclusive_ram_id: o105_reloc
+    subsegments:
+      - [0x1FBC740, bin, overlay_105_reloc]
+      - [0x1FBC7E0, bin, overlay_105_secondary_reloc]
+
+  - name: overlay_106
+    type: group
+    extract: false
+    start: 0x1FBC828
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o106
+    exclusive_ram_id: overlay_106
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBC828, c, overlay_106]
+
+  - name: o106_rodata
+    type: group
+    extract: false
+    start: 0x1FBE558
+    vram: 0x0
+    dir: overlays/o106
+    exclusive_ram_id: o106_rodata
+    subsegments:
+      - [0x1FBE558, .rodata, overlay_106]
+
+  - name: o106_reloc
+    type: group
+    start: 0x1FBE5D8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o106
+    exclusive_ram_id: o106_reloc
+    subsegments:
+      - [0x1FBE5D8, bin, overlay_106_reloc]
+      - [0x1FBE8C0, bin, overlay_106_secondary_reloc]
+
+  - name: overlay_107
+    type: group
+    extract: false
+    start: 0x1FBEA78
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o107
+    exclusive_ram_id: overlay_107
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBEA78, c, overlay_107]
+
+  - name: o107_data
+    type: group
+    extract: false
+    start: 0x1FBFAF8
+    vram: 0x0
+    dir: overlays/o107
+    exclusive_ram_id: o107_data
+    subsegments:
+      - [0x1FBFAF8, .data, overlay_107]
+
+  - name: o107_rodata
+    type: group
+    extract: false
+    start: 0x1FBFB58
+    vram: 0x0
+    dir: overlays/o107
+    exclusive_ram_id: o107_rodata
+    subsegments:
+      - [0x1FBFB58, .rodata, overlay_107]
+
+  - name: o107_pool
+    type: group
+    extract: false
+    start: 0x1FBFB68
+    vram: 0x0
+    bss_size: 0x190
+    dir: overlays/o107
+    exclusive_ram_id: o107_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_107 }
+
+  - name: o107_reloc
+    type: group
+    start: 0x1FBFB68
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o107
+    exclusive_ram_id: o107_reloc
+    subsegments:
+      - [0x1FBFB68, bin, overlay_107_reloc]
+      - [0x1FBFC50, bin, overlay_107_secondary_reloc]
+
+  - name: overlay_108
+    type: group
+    extract: false
+    start: 0x1FBFCF0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o108
+    exclusive_ram_id: overlay_108
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBFCF0, c, overlay_108]
+
+  - name: o108_data
+    type: group
+    extract: false
+    start: 0x1FBFF10
+    vram: 0x0
+    dir: overlays/o108
+    exclusive_ram_id: o108_data
+    subsegments:
+      - [0x1FBFF10, .data, overlay_108]
+
+  - name: o108_rodata
+    type: group
+    extract: false
+    start: 0x1FBFF20
+    vram: 0x0
+    dir: overlays/o108
+    exclusive_ram_id: o108_rodata
+    subsegments:
+      - [0x1FBFF20, .rodata, overlay_108]
+
+  - name: o108_reloc
+    type: group
+    start: 0x1FBFF30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o108
+    exclusive_ram_id: o108_reloc
+    subsegments:
+      - [0x1FBFF30, bin, overlay_108_reloc]
+      - [0x1FBFF70, bin, overlay_108_secondary_reloc]
+
+  - name: overlay_109
+    type: group
+    extract: false
+    start: 0x1FBFF90
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o109
+    exclusive_ram_id: overlay_109
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FBFF90, c, overlay_109]
+
+  - name: o109_data
+    type: group
+    extract: false
+    start: 0x1FC0B20
+    vram: 0x0
+    dir: overlays/o109
+    exclusive_ram_id: o109_data
+    subsegments:
+      - [0x1FC0B20, .data, overlay_109]
+
+  - name: o109_rodata
+    type: group
+    extract: false
+    start: 0x1FC0BA0
+    vram: 0x0
+    dir: overlays/o109
+    exclusive_ram_id: o109_rodata
+    subsegments:
+      - [0x1FC0BA0, .rodata, overlay_109]
+
+  - name: o109_reloc
+    type: group
+    start: 0x1FC0BB0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o109
+    exclusive_ram_id: o109_reloc
+    subsegments:
+      - [0x1FC0BB0, bin, overlay_109_reloc]
+      - [0x1FC0CA0, bin, overlay_109_secondary_reloc]
+
+  - name: overlay_110
+    type: code
+    start: 0x1FC0DB0
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o110
+    exclusive_ram_id: overlay_110
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC0DB0, c, overlay_110]
+      - [0x1FC1130, bin, overlay_110_reloc]
+      - [0x1FC11B8, bin, overlay_110_secondary_reloc]
+
+  - name: overlay_111
+    type: code
+    start: 0x1FC11C0
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o111
+    exclusive_ram_id: overlay_111
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC11C0, c, overlay_111]
+      - [0x1FC1250, bin, overlay_111_reloc]
+
+  - name: overlay_112
+    type: group
+    extract: false
+    start: 0x1FC1260
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o112
+    exclusive_ram_id: overlay_112
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC1260, c, overlay_112]
+
+  - name: o112_data
+    type: group
+    extract: false
+    start: 0x1FC2640
+    vram: 0x0
+    dir: overlays/o112
+    exclusive_ram_id: o112_data
+    subsegments:
+      - [0x1FC2640, .data, overlay_112]
+
+  - name: o112_rodata
+    type: group
+    extract: false
+    start: 0x1FC2650
+    vram: 0x0
+    dir: overlays/o112
+    exclusive_ram_id: o112_rodata
+    subsegments:
+      - [0x1FC2650, .rodata, overlay_112]
+
+  - name: o112_reloc
+    type: group
+    start: 0x1FC2680
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o112
+    exclusive_ram_id: o112_reloc
+    subsegments:
+      - [0x1FC2680, bin, overlay_112_reloc]
+      - [0x1FC2858, bin, overlay_112_secondary_reloc]
+
+  - name: overlay_113
+    type: group
+    extract: false
+    start: 0x1FC2940
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o113
+    exclusive_ram_id: overlay_113
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC2940, c, overlay_113]
+
+  - name: o113_data
+    type: group
+    extract: false
+    start: 0x1FC3600
+    vram: 0x0
+    dir: overlays/o113
+    exclusive_ram_id: o113_data
+    subsegments:
+      - [0x1FC3600, .data, overlay_113]
+
+  - name: o113_rodata
+    type: group
+    extract: false
+    start: 0x1FC3610
+    vram: 0x0
+    dir: overlays/o113
+    exclusive_ram_id: o113_rodata
+    subsegments:
+      - [0x1FC3610, .rodata, overlay_113]
+
+  - name: o113_reloc
+    type: group
+    start: 0x1FC3620
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o113
+    exclusive_ram_id: o113_reloc
+    subsegments:
+      - [0x1FC3620, bin, overlay_113_reloc]
+      - [0x1FC3748, bin, overlay_113_secondary_reloc]
+
+  - name: overlay_114
+    type: group
+    extract: false
+    start: 0x1FC3788
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o114
+    exclusive_ram_id: overlay_114
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC3788, c, overlay_114]
+
+  - name: o114_rodata
+    type: group
+    extract: false
+    start: 0x1FC3D78
+    vram: 0x0
+    dir: overlays/o114
+    exclusive_ram_id: o114_rodata
+    subsegments:
+      - [0x1FC3D78, .rodata, overlay_114]
+
+  - name: o114_reloc
+    type: group
+    start: 0x1FC3D88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o114
+    exclusive_ram_id: o114_reloc
+    subsegments:
+      - [0x1FC3D88, bin, overlay_114_reloc]
+      - [0x1FC3D98, bin, overlay_114_secondary_reloc]
+
+  - name: overlay_115
+    type: code
+    start: 0x1FC3DA8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o115
+    exclusive_ram_id: overlay_115
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC3DA8, c, overlay_115]
+      - [0x1FC4168, bin, overlay_115_reloc]
+
+  - name: overlay_116
+    type: group
+    extract: false
+    start: 0x1FC4230
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o116
+    exclusive_ram_id: overlay_116
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC4230, c, overlay_116]
+
+  - name: o116_rodata
+    type: group
+    extract: false
+    start: 0x1FC4730
+    vram: 0x0
+    dir: overlays/o116
+    exclusive_ram_id: o116_rodata
+    subsegments:
+      - [0x1FC4730, .rodata, overlay_116]
+
+  - name: o116_reloc
+    type: group
+    start: 0x1FC4740
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o116
+    exclusive_ram_id: o116_reloc
+    subsegments:
+      - [0x1FC4740, bin, overlay_116_reloc]
+      - [0x1FC4858, bin, overlay_116_secondary_reloc]
+
+  - name: overlay_117
+    type: group
+    extract: false
+    start: 0x1FC4868
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o117
+    exclusive_ram_id: overlay_117
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC4868, c, overlay_117]
+
+  - name: o117_data
+    type: group
+    extract: false
+    start: 0x1FC53E8
+    vram: 0x0
+    dir: overlays/o117
+    exclusive_ram_id: o117_data
+    subsegments:
+      - [0x1FC53E8, .data, overlay_117]
+
+  - name: o117_rodata
+    type: group
+    extract: false
+    start: 0x1FC53F8
+    vram: 0x0
+    dir: overlays/o117
+    exclusive_ram_id: o117_rodata
+    subsegments:
+      - [0x1FC53F8, .rodata, overlay_117]
+
+  - name: o117_reloc
+    type: group
+    start: 0x1FC5408
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o117
+    exclusive_ram_id: o117_reloc
+    subsegments:
+      - [0x1FC5408, bin, overlay_117_reloc]
+      - [0x1FC54E0, bin, overlay_117_secondary_reloc]
+
+  - name: overlay_118
+    type: group
+    extract: false
+    start: 0x1FC5538
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o118
+    exclusive_ram_id: overlay_118
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC5538, c, overlay_118]
+
+  - name: o118_data
+    type: group
+    extract: false
+    start: 0x1FC5E38
+    vram: 0x0
+    dir: overlays/o118
+    exclusive_ram_id: o118_data
+    subsegments:
+      - [0x1FC5E38, .data, overlay_118]
+
+  - name: o118_rodata
+    type: group
+    extract: false
+    start: 0x1FC5E48
+    vram: 0x0
+    dir: overlays/o118
+    exclusive_ram_id: o118_rodata
+    subsegments:
+      - [0x1FC5E48, .rodata, overlay_118]
+
+  - name: o118_reloc
+    type: group
+    start: 0x1FC5E68
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o118
+    exclusive_ram_id: o118_reloc
+    subsegments:
+      - [0x1FC5E68, bin, overlay_118_reloc]
+      - [0x1FC5F70, bin, overlay_118_secondary_reloc]
+
+  - name: overlay_119
+    type: group
+    extract: false
+    start: 0x1FC5FE8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o119
+    exclusive_ram_id: overlay_119
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC5FE8, c, overlay_119]
+
+  - name: o119_data
+    type: group
+    extract: false
+    start: 0x1FC60E8
+    vram: 0x0
+    dir: overlays/o119
+    exclusive_ram_id: o119_data
+    subsegments:
+      - [0x1FC60E8, .data, overlay_119]
+
+  - name: o119_reloc
+    type: group
+    start: 0x1FC60F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o119
+    exclusive_ram_id: o119_reloc
+    subsegments:
+      - [0x1FC60F8, bin, overlay_119_reloc]
+      - [0x1FC6120, bin, overlay_119_secondary_reloc]
+
+  - name: overlay_120
+    type: group
+    extract: false
+    start: 0x1FC6130
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o120
+    exclusive_ram_id: overlay_120
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC6130, c, overlay_120]
+
+  - name: o120_data
+    type: group
+    extract: false
+    start: 0x1FC6C00
+    vram: 0x0
+    dir: overlays/o120
+    exclusive_ram_id: o120_data
+    subsegments:
+      - [0x1FC6C00, .data, overlay_120]
+
+  - name: o120_rodata
+    type: group
+    extract: false
+    start: 0x1FC6C10
+    vram: 0x0
+    dir: overlays/o120
+    exclusive_ram_id: o120_rodata
+    subsegments:
+      - [0x1FC6C10, .rodata, overlay_120]
+
+  - name: o120_reloc
+    type: group
+    start: 0x1FC6C40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o120
+    exclusive_ram_id: o120_reloc
+    subsegments:
+      - [0x1FC6C40, bin, overlay_120_reloc]
+      - [0x1FC6D38, bin, overlay_120_secondary_reloc]
+
+  - name: overlay_121
+    type: group
+    extract: false
+    start: 0x1FC6E08
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o121
+    exclusive_ram_id: overlay_121
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC6E08, c, overlay_121]
+
+  - name: o121_rodata
+    type: group
+    extract: false
+    start: 0x1FC7E38
+    vram: 0x0
+    dir: overlays/o121
+    exclusive_ram_id: o121_rodata
+    subsegments:
+      - [0x1FC7E38, .rodata, overlay_121]
+
+  - name: o121_reloc
+    type: group
+    start: 0x1FC7E48
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o121
+    exclusive_ram_id: o121_reloc
+    subsegments:
+      - [0x1FC7E48, bin, overlay_121_reloc]
+      - [0x1FC7ED0, bin, overlay_121_secondary_reloc]
+
+  - name: overlay_122
+    type: group
+    extract: false
+    start: 0x1FC7EE8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o122
+    exclusive_ram_id: overlay_122
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC7EE8, c, overlay_122]
+
+  - name: o122_data
+    type: group
+    extract: false
+    start: 0x1FC8F98
+    vram: 0x0
+    dir: overlays/o122
+    exclusive_ram_id: o122_data
+    subsegments:
+      - [0x1FC8F98, .data, overlay_122]
+
+  - name: o122_rodata
+    type: group
+    extract: false
+    start: 0x1FC8FA8
+    vram: 0x0
+    dir: overlays/o122
+    exclusive_ram_id: o122_rodata
+    subsegments:
+      - [0x1FC8FA8, .rodata, overlay_122]
+
+  - name: o122_reloc
+    type: group
+    start: 0x1FC8FD8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o122
+    exclusive_ram_id: o122_reloc
+    subsegments:
+      - [0x1FC8FD8, bin, overlay_122_reloc]
+      - [0x1FC91A0, bin, overlay_122_secondary_reloc]
+
+  - name: overlay_123
+    type: code
+    start: 0x1FC9218
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o123
+    exclusive_ram_id: overlay_123
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC9218, c, overlay_123]
+      - [0x1FC9648, bin, overlay_123_reloc]
+
+  - name: overlay_124
+    type: group
+    extract: false
+    start: 0x1FC9678
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o124
+    exclusive_ram_id: overlay_124
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FC9678, c, overlay_124]
+
+  - name: o124_rodata
+    type: group
+    extract: false
+    start: 0x1FCA028
+    vram: 0x0
+    dir: overlays/o124
+    exclusive_ram_id: o124_rodata
+    subsegments:
+      - [0x1FCA028, .rodata, overlay_124]
+
+  - name: o124_reloc
+    type: group
+    start: 0x1FCA038
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o124
+    exclusive_ram_id: o124_reloc
+    subsegments:
+      - [0x1FCA038, bin, overlay_124_reloc]
+      - [0x1FCA100, bin, overlay_124_secondary_reloc]
+
+  - name: overlay_125
+    type: group
+    extract: false
+    start: 0x1FCA150
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o125
+    exclusive_ram_id: overlay_125
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCA150, c, overlay_125]
+
+  - name: o125_data
+    type: group
+    extract: false
+    start: 0x1FCA6E0
+    vram: 0x0
+    dir: overlays/o125
+    exclusive_ram_id: o125_data
+    subsegments:
+      - [0x1FCA6E0, .data, overlay_125]
+
+  - name: o125_rodata
+    type: group
+    extract: false
+    start: 0x1FCA700
+    vram: 0x0
+    dir: overlays/o125
+    exclusive_ram_id: o125_rodata
+    subsegments:
+      - [0x1FCA700, .rodata, overlay_125]
+
+  - name: o125_reloc
+    type: group
+    start: 0x1FCA710
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o125
+    exclusive_ram_id: o125_reloc
+    subsegments:
+      - [0x1FCA710, bin, overlay_125_reloc]
+      - [0x1FCA778, bin, overlay_125_secondary_reloc]
+
+  - name: overlay_126
+    type: group
+    extract: false
+    start: 0x1FCA7B8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o126
+    exclusive_ram_id: overlay_126
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCA7B8, c, overlay_126]
+
+  - name: o126_data
+    type: group
+    extract: false
+    start: 0x1FCBA08
+    vram: 0x0
+    dir: overlays/o126
+    exclusive_ram_id: o126_data
+    subsegments:
+      - [0x1FCBA08, .data, overlay_126]
+
+  - name: o126_rodata
+    type: group
+    extract: false
+    start: 0x1FCBA28
+    vram: 0x0
+    dir: overlays/o126
+    exclusive_ram_id: o126_rodata
+    subsegments:
+      - [0x1FCBA28, .rodata, overlay_126]
+
+  - name: o126_pool
+    type: group
+    extract: false
+    start: 0x1FCBA58
+    vram: 0x0
+    bss_size: 0x300
+    dir: overlays/o126
+    exclusive_ram_id: o126_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_126 }
+
+  - name: o126_reloc
+    type: group
+    start: 0x1FCBA58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o126
+    exclusive_ram_id: o126_reloc
+    subsegments:
+      - [0x1FCBA58, bin, overlay_126_reloc]
+      - [0x1FCBB50, bin, overlay_126_secondary_reloc]
+
+  - name: overlay_127
+    type: group
+    extract: false
+    start: 0x1FCBC50
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o127
+    exclusive_ram_id: overlay_127
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCBC50, c, overlay_127]
+
+  - name: o127_rodata
+    type: group
+    extract: false
+    start: 0x1FCCDA0
+    vram: 0x0
+    dir: overlays/o127
+    exclusive_ram_id: o127_rodata
+    subsegments:
+      - [0x1FCCDA0, .rodata, overlay_127]
+
+  - name: o127_pool
+    type: group
+    extract: false
+    start: 0x1FCCE20
+    vram: 0x0
+    bss_size: 0x50
+    dir: overlays/o127
+    exclusive_ram_id: o127_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_127 }
+
+  - name: o127_reloc
+    type: group
+    start: 0x1FCCE20
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o127
+    exclusive_ram_id: o127_reloc
+    subsegments:
+      - [0x1FCCE20, bin, overlay_127_reloc]
+      - [0x1FCD018, bin, overlay_127_secondary_reloc]
+
+  - name: overlay_128
+    type: group
+    extract: false
+    start: 0x1FCD4A0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o128
+    exclusive_ram_id: overlay_128
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCD4A0, c, overlay_128]
+
+  - name: o128_rodata
+    type: group
+    extract: false
+    start: 0x1FCD760
+    vram: 0x0
+    dir: overlays/o128
+    exclusive_ram_id: o128_rodata
+    subsegments:
+      - [0x1FCD760, .rodata, overlay_128]
+
+  - name: o128_reloc
+    type: group
+    start: 0x1FCD770
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o128
+    exclusive_ram_id: o128_reloc
+    subsegments:
+      - [0x1FCD770, bin, overlay_128_reloc]
+      - [0x1FCD7C0, bin, overlay_128_secondary_reloc]
+
+  - name: overlay_129
+    type: group
+    extract: false
+    start: 0x1FCD7D0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o129
+    exclusive_ram_id: overlay_129
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCD7D0, c, overlay_129]
+
+  - name: o129_data
+    type: group
+    extract: false
+    start: 0x1FCE830
+    vram: 0x0
+    dir: overlays/o129
+    exclusive_ram_id: o129_data
+    subsegments:
+      - [0x1FCE830, .data, overlay_129]
+
+  - name: o129_rodata
+    type: group
+    extract: false
+    start: 0x1FCE9D0
+    vram: 0x0
+    dir: overlays/o129
+    exclusive_ram_id: o129_rodata
+    subsegments:
+      - [0x1FCE9D0, .rodata, overlay_129]
+
+  - name: o129_pool
+    type: group
+    extract: false
+    start: 0x1FCEA10
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o129
+    exclusive_ram_id: o129_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_129 }
+
+  - name: o129_reloc
+    type: group
+    start: 0x1FCEA10
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o129
+    exclusive_ram_id: o129_reloc
+    subsegments:
+      - [0x1FCEA10, bin, overlay_129_reloc]
+      - [0x1FCEB70, bin, overlay_129_secondary_reloc]
+
+  - name: overlay_130
+    type: group
+    extract: false
+    start: 0x1FCEF98
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o130
+    exclusive_ram_id: overlay_130
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCEF98, c, overlay_130]
+
+  - name: o130_data
+    type: group
+    extract: false
+    start: 0x1FCF578
+    vram: 0x0
+    dir: overlays/o130
+    exclusive_ram_id: o130_data
+    subsegments:
+      - [0x1FCF578, .data, overlay_130]
+
+  - name: o130_reloc
+    type: group
+    start: 0x1FCF588
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o130
+    exclusive_ram_id: o130_reloc
+    subsegments:
+      - [0x1FCF588, bin, overlay_130_reloc]
+      - [0x1FCF630, bin, overlay_130_secondary_reloc]
+
+  - name: overlay_131
+    type: group
+    extract: false
+    start: 0x1FCF640
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o131
+    exclusive_ram_id: overlay_131
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCF640, c, overlay_131]
+
+  - name: o131_data
+    type: group
+    extract: false
+    start: 0x1FCFE00
+    vram: 0x0
+    dir: overlays/o131
+    exclusive_ram_id: o131_data
+    subsegments:
+      - [0x1FCFE00, .data, overlay_131]
+
+  - name: o131_rodata
+    type: group
+    extract: false
+    start: 0x1FCFE30
+    vram: 0x0
+    dir: overlays/o131
+    exclusive_ram_id: o131_rodata
+    subsegments:
+      - [0x1FCFE30, .rodata, overlay_131]
+
+  - name: o131_reloc
+    type: group
+    start: 0x1FCFE40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o131
+    exclusive_ram_id: o131_reloc
+    subsegments:
+      - [0x1FCFE40, bin, overlay_131_reloc]
+      - [0x1FCFEE0, bin, overlay_131_secondary_reloc]
+
+  - name: overlay_132
+    type: group
+    extract: false
+    start: 0x1FCFF40
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o132
+    exclusive_ram_id: overlay_132
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FCFF40, c, overlay_132]
+
+  - name: o132_data
+    type: group
+    extract: false
+    start: 0x1FD0250
+    vram: 0x0
+    dir: overlays/o132
+    exclusive_ram_id: o132_data
+    subsegments:
+      - [0x1FD0250, .data, overlay_132]
+
+  - name: o132_rodata
+    type: group
+    extract: false
+    start: 0x1FD0260
+    vram: 0x0
+    dir: overlays/o132
+    exclusive_ram_id: o132_rodata
+    subsegments:
+      - [0x1FD0260, .rodata, overlay_132]
+
+  - name: o132_reloc
+    type: group
+    start: 0x1FD0270
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o132
+    exclusive_ram_id: o132_reloc
+    subsegments:
+      - [0x1FD0270, bin, overlay_132_reloc]
+      - [0x1FD02C8, bin, overlay_132_secondary_reloc]
+
+  - name: overlay_133
+    type: code
+    start: 0x1FD02E8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o133
+    exclusive_ram_id: overlay_133
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD02E8, c, overlay_133]
+      - [0x1FD0378, bin, overlay_133_reloc]
+
+  - name: overlay_134
+    type: code
+    start: 0x1FD0388
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o134
+    exclusive_ram_id: overlay_134
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD0388, c, overlay_134]
+      - [0x1FD0478, bin, overlay_134_reloc]
+
+  - name: overlay_135
+    type: group
+    extract: false
+    start: 0x1FD0488
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o135
+    exclusive_ram_id: overlay_135
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD0488, c, overlay_135]
+
+  - name: o135_data
+    type: group
+    extract: false
+    start: 0x1FD2E58
+    vram: 0x0
+    dir: overlays/o135
+    exclusive_ram_id: o135_data
+    subsegments:
+      - [0x1FD2E58, .data, overlay_135]
+
+  - name: o135_rodata
+    type: group
+    extract: false
+    start: 0x1FD2F18
+    vram: 0x0
+    dir: overlays/o135
+    exclusive_ram_id: o135_rodata
+    subsegments:
+      - [0x1FD2F18, .rodata, overlay_135]
+
+  - name: o135_pool
+    type: group
+    extract: false
+    start: 0x1FD2F58
+    vram: 0x0
+    bss_size: 0x20
+    dir: overlays/o135
+    exclusive_ram_id: o135_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_135 }
+
+  - name: o135_reloc
+    type: group
+    start: 0x1FD2F58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o135
+    exclusive_ram_id: o135_reloc
+    subsegments:
+      - [0x1FD2F58, bin, overlay_135_reloc]
+      - [0x1FD3198, bin, overlay_135_secondary_reloc]
+
+  - name: overlay_136
+    type: group
+    extract: false
+    start: 0x1FD3300
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o136
+    exclusive_ram_id: overlay_136
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD3300, c, overlay_136]
+
+  - name: o136_data
+    type: group
+    extract: false
+    start: 0x1FD50B0
+    vram: 0x0
+    dir: overlays/o136
+    exclusive_ram_id: o136_data
+    subsegments:
+      - [0x1FD50B0, .data, overlay_136]
+
+  - name: o136_rodata
+    type: group
+    extract: false
+    start: 0x1FD5190
+    vram: 0x0
+    dir: overlays/o136
+    exclusive_ram_id: o136_rodata
+    subsegments:
+      - [0x1FD5190, .rodata, overlay_136]
+
+  - name: o136_reloc
+    type: group
+    start: 0x1FD51A0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o136
+    exclusive_ram_id: o136_reloc
+    subsegments:
+      - [0x1FD51A0, bin, overlay_136_reloc]
+      - [0x1FD5288, bin, overlay_136_secondary_reloc]
+
+  - name: overlay_137
+    type: group
+    extract: false
+    start: 0x1FD5340
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o137
+    exclusive_ram_id: overlay_137
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD5340, c, overlay_137]
+
+  - name: o137_data
+    type: group
+    extract: false
+    start: 0x1FD6A90
+    vram: 0x0
+    dir: overlays/o137
+    exclusive_ram_id: o137_data
+    subsegments:
+      - [0x1FD6A90, .data, overlay_137]
+
+  - name: o137_pool
+    type: group
+    extract: false
+    start: 0x1FD6AB0
+    vram: 0x0
+    bss_size: 0x290
+    dir: overlays/o137
+    exclusive_ram_id: o137_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_137 }
+
+  - name: o137_reloc
+    type: group
+    start: 0x1FD6AB0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o137
+    exclusive_ram_id: o137_reloc
+    subsegments:
+      - [0x1FD6AB0, bin, overlay_137_reloc]
+      - [0x1FD6C20, bin, overlay_137_secondary_reloc]
+
+  - name: overlay_138
+    type: group
+    extract: false
+    start: 0x1FD6DD8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o138
+    exclusive_ram_id: overlay_138
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD6DD8, c, overlay_138]
+
+  - name: o138_data
+    type: group
+    extract: false
+    start: 0x1FD70C8
+    vram: 0x0
+    dir: overlays/o138
+    exclusive_ram_id: o138_data
+    subsegments:
+      - [0x1FD70C8, .data, overlay_138]
+
+  - name: o138_reloc
+    type: group
+    start: 0x1FD70D8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o138
+    exclusive_ram_id: o138_reloc
+    subsegments:
+      - [0x1FD70D8, bin, overlay_138_reloc]
+      - [0x1FD7148, bin, overlay_138_secondary_reloc]
+
+  - name: overlay_139
+    type: group
+    extract: false
+    start: 0x1FD7158
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o139
+    exclusive_ram_id: overlay_139
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD7158, c, overlay_139]
+
+  - name: o139_data
+    type: group
+    extract: false
+    start: 0x1FD7538
+    vram: 0x0
+    dir: overlays/o139
+    exclusive_ram_id: o139_data
+    subsegments:
+      - [0x1FD7538, .data, overlay_139]
+
+  - name: o139_pool
+    type: group
+    extract: false
+    start: 0x1FD7548
+    vram: 0x0
+    bss_size: 0x90
+    dir: overlays/o139
+    exclusive_ram_id: o139_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_139 }
+
+  - name: o139_reloc
+    type: group
+    start: 0x1FD7548
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o139
+    exclusive_ram_id: o139_reloc
+    subsegments:
+      - [0x1FD7548, bin, overlay_139_reloc]
+      - [0x1FD7580, bin, overlay_139_secondary_reloc]
+
+  - name: overlay_140
+    type: group
+    extract: false
+    start: 0x1FD7628
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o140
+    exclusive_ram_id: overlay_140
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD7628, c, overlay_140]
+
+  - name: o140_data
+    type: group
+    extract: false
+    start: 0x1FD79D8
+    vram: 0x0
+    dir: overlays/o140
+    exclusive_ram_id: o140_data
+    subsegments:
+      - [0x1FD79D8, .data, overlay_140]
+
+  - name: o140_rodata
+    type: group
+    extract: false
+    start: 0x1FD79E8
+    vram: 0x0
+    dir: overlays/o140
+    exclusive_ram_id: o140_rodata
+    subsegments:
+      - [0x1FD79E8, .rodata, overlay_140]
+
+  - name: o140_reloc
+    type: group
+    start: 0x1FD79F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o140
+    exclusive_ram_id: o140_reloc
+    subsegments:
+      - [0x1FD79F8, bin, overlay_140_reloc]
+      - [0x1FD7A50, bin, overlay_140_secondary_reloc]
+
+  - name: overlay_141
+    type: group
+    extract: false
+    start: 0x1FD7A70
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o141
+    exclusive_ram_id: overlay_141
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD7A70, c, overlay_141]
+
+  - name: o141_rodata
+    type: group
+    extract: false
+    start: 0x1FD7E20
+    vram: 0x0
+    dir: overlays/o141
+    exclusive_ram_id: o141_rodata
+    subsegments:
+      - [0x1FD7E20, .rodata, overlay_141]
+
+  - name: o141_reloc
+    type: group
+    start: 0x1FD7E30
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o141
+    exclusive_ram_id: o141_reloc
+    subsegments:
+      - [0x1FD7E30, bin, overlay_141_reloc]
+      - [0x1FD7EA8, bin, overlay_141_secondary_reloc]
+
+  - name: overlay_142
+    type: group
+    extract: false
+    start: 0x1FD7EB8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o142
+    exclusive_ram_id: overlay_142
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD7EB8, c, overlay_142]
+
+  - name: o142_data
+    type: group
+    extract: false
+    start: 0x1FD9308
+    vram: 0x0
+    dir: overlays/o142
+    exclusive_ram_id: o142_data
+    subsegments:
+      - [0x1FD9308, .data, overlay_142]
+
+  - name: o142_rodata
+    type: group
+    extract: false
+    start: 0x1FD9358
+    vram: 0x0
+    dir: overlays/o142
+    exclusive_ram_id: o142_rodata
+    subsegments:
+      - [0x1FD9358, .rodata, overlay_142]
+
+  - name: o142_pool
+    type: group
+    extract: false
+    start: 0x1FD9428
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o142
+    exclusive_ram_id: o142_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_142 }
+
+  - name: o142_reloc
+    type: group
+    start: 0x1FD9428
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o142
+    exclusive_ram_id: o142_reloc
+    subsegments:
+      - [0x1FD9428, bin, overlay_142_reloc]
+      - [0x1FD9518, bin, overlay_142_secondary_reloc]
+
+  - name: overlay_143
+    type: group
+    extract: false
+    start: 0x1FD9998
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o143
+    exclusive_ram_id: overlay_143
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FD9998, c, overlay_143]
+
+  - name: o143_data
+    type: group
+    extract: false
+    start: 0x1FDC558
+    vram: 0x0
+    dir: overlays/o143
+    exclusive_ram_id: o143_data
+    subsegments:
+      - [0x1FDC558, .data, overlay_143]
+
+  - name: o143_rodata
+    type: group
+    extract: false
+    start: 0x1FDC928
+    vram: 0x0
+    dir: overlays/o143
+    exclusive_ram_id: o143_rodata
+    subsegments:
+      - [0x1FDC928, .rodata, overlay_143]
+
+  - name: o143_pool
+    type: group
+    extract: false
+    start: 0x1FDC978
+    vram: 0x0
+    bss_size: 0x300
+    dir: overlays/o143
+    exclusive_ram_id: o143_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_143 }
+
+  - name: o143_reloc
+    type: group
+    start: 0x1FDC978
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o143
+    exclusive_ram_id: o143_reloc
+    subsegments:
+      - [0x1FDC978, bin, overlay_143_reloc]
+      - [0x1FDCBD8, bin, overlay_143_secondary_reloc]
+
+  - name: overlay_144
+    type: code
+    start: 0x1FDD0A8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o144
+    exclusive_ram_id: overlay_144
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDD0A8, c, overlay_144]
+
+  - name: overlay_145
+    type: code
+    start: 0x1FDD0B8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o145
+    exclusive_ram_id: overlay_145
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDD0B8, c, overlay_145]
+      - [0x1FDD458, bin, overlay_145_reloc]
+
+  - name: overlay_146
+    type: group
+    extract: false
+    start: 0x1FDD4F0
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o146
+    exclusive_ram_id: overlay_146
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDD4F0, c, overlay_146]
+
+  - name: o146_data
+    type: group
+    extract: false
+    start: 0x1FDE210
+    vram: 0x0
+    dir: overlays/o146
+    exclusive_ram_id: o146_data
+    subsegments:
+      - [0x1FDE210, .data, overlay_146]
+
+  - name: o146_rodata
+    type: group
+    extract: false
+    start: 0x1FDE280
+    vram: 0x0
+    dir: overlays/o146
+    exclusive_ram_id: o146_rodata
+    subsegments:
+      - [0x1FDE280, .rodata, overlay_146]
+
+  - name: o146_pool
+    type: group
+    extract: false
+    start: 0x1FDE350
+    vram: 0x0
+    bss_size: 0x10
+    dir: overlays/o146
+    exclusive_ram_id: o146_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_146 }
+
+  - name: o146_reloc
+    type: group
+    start: 0x1FDE350
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o146
+    exclusive_ram_id: o146_reloc
+    subsegments:
+      - [0x1FDE350, bin, overlay_146_reloc]
+      - [0x1FDE510, bin, overlay_146_secondary_reloc]
+
+  - name: overlay_147
+    type: group
+    extract: false
+    start: 0x1FDE890
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o147
+    exclusive_ram_id: overlay_147
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDE890, c, overlay_147]
+
+  - name: o147_rodata
+    type: group
+    extract: false
+    start: 0x1FDEE40
+    vram: 0x0
+    dir: overlays/o147
+    exclusive_ram_id: o147_rodata
+    subsegments:
+      - [0x1FDEE40, .rodata, overlay_147]
+
+  - name: o147_reloc
+    type: group
+    start: 0x1FDEE60
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o147
+    exclusive_ram_id: o147_reloc
+    subsegments:
+      - [0x1FDEE60, bin, overlay_147_reloc]
+      - [0x1FDEF20, bin, overlay_147_secondary_reloc]
+
+  - name: overlay_148
+    type: code
+    start: 0x1FDEF68
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o148
+    exclusive_ram_id: overlay_148
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDEF68, c, overlay_148]
+      - [0x1FDF188, bin, overlay_148_reloc]
+
+  - name: overlay_149
+    type: group
+    extract: false
+    start: 0x1FDF1C8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o149
+    exclusive_ram_id: overlay_149
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FDF1C8, c, overlay_149]
+
+  - name: o149_data
+    type: group
+    extract: false
+    start: 0x1FE1368
+    vram: 0x0
+    dir: overlays/o149
+    exclusive_ram_id: o149_data
+    subsegments:
+      - [0x1FE1368, .data, overlay_149]
+
+  - name: o149_rodata
+    type: group
+    extract: false
+    start: 0x1FE1378
+    vram: 0x0
+    dir: overlays/o149
+    exclusive_ram_id: o149_rodata
+    subsegments:
+      - [0x1FE1378, .rodata, overlay_149]
+
+  - name: o149_pool
+    type: group
+    extract: false
+    start: 0x1FE1418
+    vram: 0x0
+    bss_size: 0x40
+    dir: overlays/o149
+    exclusive_ram_id: o149_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_149 }
+
+  - name: o149_reloc
+    type: group
+    start: 0x1FE1418
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o149
+    exclusive_ram_id: o149_reloc
+    subsegments:
+      - [0x1FE1418, bin, overlay_149_reloc]
+      - [0x1FE1668, bin, overlay_149_secondary_reloc]
+
+  - name: overlay_150
+    type: code
+    start: 0x1FE1928
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o150
+    exclusive_ram_id: overlay_150
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE1928, c, overlay_150]
+      - [0x1FE1C28, bin, overlay_150_reloc]
+
+  - name: overlay_151
+    type: group
+    extract: false
+    start: 0x1FE1C68
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o151
+    exclusive_ram_id: overlay_151
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE1C68, c, overlay_151]
+
+  - name: o151_data
+    type: group
+    extract: false
+    start: 0x1FE2C48
+    vram: 0x0
+    dir: overlays/o151
+    exclusive_ram_id: o151_data
+    subsegments:
+      - [0x1FE2C48, .data, overlay_151]
+
+  - name: o151_pool
+    type: group
+    extract: false
+    start: 0x1FE2C58
+    vram: 0x0
+    bss_size: 0xD0
+    dir: overlays/o151
+    exclusive_ram_id: o151_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_151 }
+
+  - name: o151_reloc
+    type: group
+    start: 0x1FE2C58
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o151
+    exclusive_ram_id: o151_reloc
+    subsegments:
+      - [0x1FE2C58, bin, overlay_151_reloc]
+      - [0x1FE2DF8, bin, overlay_151_secondary_reloc]
+
+  - name: overlay_152
+    type: group
+    extract: false
+    start: 0x1FE2EE8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o152
+    exclusive_ram_id: overlay_152
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE2EE8, c, overlay_152]
+
+  - name: o152_rodata
+    type: group
+    extract: false
+    start: 0x1FE3DA8
+    vram: 0x0
+    dir: overlays/o152
+    exclusive_ram_id: o152_rodata
+    subsegments:
+      - [0x1FE3DA8, .rodata, overlay_152]
+
+  - name: o152_pool
+    type: group
+    extract: false
+    start: 0x1FE3DB8
+    vram: 0x0
+    bss_size: 0x440
+    dir: overlays/o152
+    exclusive_ram_id: o152_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_152 }
+
+  - name: o152_reloc
+    type: group
+    start: 0x1FE3DB8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o152
+    exclusive_ram_id: o152_reloc
+    subsegments:
+      - [0x1FE3DB8, bin, overlay_152_reloc]
+      - [0x1FE3EF0, bin, overlay_152_secondary_reloc]
+
+  - name: overlay_153
+    type: group
+    extract: false
+    start: 0x1FE4120
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o153
+    exclusive_ram_id: overlay_153
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE4120, c, overlay_153]
+
+  - name: o153_data
+    type: group
+    extract: false
+    start: 0x1FE4570
+    vram: 0x0
+    dir: overlays/o153
+    exclusive_ram_id: o153_data
+    subsegments:
+      - [0x1FE4570, .data, overlay_153]
+
+  - name: o153_reloc
+    type: group
+    start: 0x1FE4580
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o153
+    exclusive_ram_id: o153_reloc
+    subsegments:
+      - [0x1FE4580, bin, overlay_153_reloc]
+      - [0x1FE45E8, bin, overlay_153_secondary_reloc]
+
+  - name: overlay_154
+    type: group
+    extract: false
+    start: 0x1FE45F8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o154
+    exclusive_ram_id: overlay_154
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE45F8, c, overlay_154]
+
+  - name: o154_rodata
+    type: group
+    extract: false
+    start: 0x1FE5E58
+    vram: 0x0
+    dir: overlays/o154
+    exclusive_ram_id: o154_rodata
+    subsegments:
+      - [0x1FE5E58, .rodata, overlay_154]
+
+  - name: o154_pool
+    type: group
+    extract: false
+    start: 0x1FE5E88
+    vram: 0x0
+    bss_size: 0x1A0
+    dir: overlays/o154
+    exclusive_ram_id: o154_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_154 }
+
+  - name: o154_reloc
+    type: group
+    start: 0x1FE5E88
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o154
+    exclusive_ram_id: o154_reloc
+    subsegments:
+      - [0x1FE5E88, bin, overlay_154_reloc]
+      - [0x1FE60D8, bin, overlay_154_secondary_reloc]
+
+  - name: overlay_155
+    type: group
+    extract: false
+    start: 0x1FE6480
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o155
+    exclusive_ram_id: overlay_155
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FE6480, c, overlay_155]
+
+  - name: o155_data
+    type: group
+    extract: false
+    start: 0x1FEA0F0
+    vram: 0x0
+    dir: overlays/o155
+    exclusive_ram_id: o155_data
+    subsegments:
+      - [0x1FEA0F0, .data, overlay_155]
+
+  - name: o155_rodata
+    type: group
+    extract: false
+    start: 0x1FEA100
+    vram: 0x0
+    dir: overlays/o155
+    exclusive_ram_id: o155_rodata
+    subsegments:
+      - [0x1FEA100, .rodata, overlay_155]
+
+  - name: o155_pool
+    type: group
+    extract: false
+    start: 0x1FEA150
+    vram: 0x0
+    bss_size: 0x1310
+    dir: overlays/o155
+    exclusive_ram_id: o155_pool
+    subsegments:
+      - { type: .bss, vram: 0x0, name: overlay_155 }
+
+  - name: o155_reloc
+    type: group
+    start: 0x1FEA150
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o155
+    exclusive_ram_id: o155_reloc
+    subsegments:
+      - [0x1FEA150, bin, overlay_155_reloc]
+      - [0x1FEA3B0, bin, overlay_155_secondary_reloc]
+
+  - name: overlay_156
+    type: code
+    start: 0x1FEADB8
+    vram: 0x0
+    bss_size: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o156
+    exclusive_ram_id: overlay_156
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FEADB8, c, overlay_156]
+
+  - name: overlay_157
+    type: group
+    extract: false
+    start: 0x1FEADE8
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o157
+    exclusive_ram_id: overlay_157
+    symbol_name_format: $SEG_$VRAM_$ROM
+    subsegments:
+      - [0x1FEADE8, c, overlay_157]
+
+  - name: o157_data
+    type: group
+    extract: false
+    start: 0x1FEAF68
+    vram: 0x0
+    dir: overlays/o157
+    exclusive_ram_id: o157_data
+    subsegments:
+      - [0x1FEAF68, .data, overlay_157]
+
+  - name: o157_reloc
+    type: group
+    start: 0x1FEB018
+    vram: 0x0
+    align: 0x8
+    subalign: 0x8
+    dir: overlays/o157
+    exclusive_ram_id: o157_reloc
+    subsegments:
+      - [0x1FEB018, bin, overlay_157_reloc]
+      - [0x1FEB020, bin, overlay_157_secondary_reloc]
+
+  - name: symbolsTable_offsets
+    type: bin
+    start: 0x1FEB040
+
+  - name: symbolsTable_symbol_names
+    type: bin
+    start: 0x1FED550
+
+  - name: padding
+    type: bin
+    start: 0x1FF6820
+
+  - [0x2000000]

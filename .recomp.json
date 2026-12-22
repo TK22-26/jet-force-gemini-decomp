@@ -1,0 +1,26 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Jet Force Gemini",
+  "system": "N64",
+  "type": "decomp",
+  "original": [
+    {
+      "region": "USA",
+      "sha1": "493ced9008dbe932d6e91179b68e8630cf23a023"
+    },
+    {
+      "region": "Europe",
+      "sha1": "50651c4e0c46332f7f0b45870263f0a8b9a49602"
+    },
+    {
+      "region": "Japan",
+      "sha1": "15099233760b36e7afad7da36b9464da1512c4b1"
+    }
+  ],
+  "project": "Jet Force Gemini Decompilation",
+  "status": "complete",
+  "targets": ["N64"],
+  "toolchain": ["IDO 5.3", "Splat", "GNU binutils"],
+  "approach": "Matching C and reviewed MIPS assembly reproduce the CPU code for all three retail releases.",
+  "notes": "The USA, European and Japanese (Star Twins) cartridges rebuild byte for byte. The CPU totals exclude RSP microcode. Builds require original cartridge dumps and compatible SDK sources."
+}

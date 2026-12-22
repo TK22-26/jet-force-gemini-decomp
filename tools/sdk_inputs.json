@@ -1,0 +1,963 @@
+{
+  "revision": "76f5ddadbebfdcf266748d6e065b0462b148e156",
+  "files": {
+    "include/PR/R4300.h": {
+      "sha256": "bb8a7702ef8dfe94c389f0c411a4f2346c506ea8766e85c332a44486a97b7b44"
+    },
+    "include/PR/abi.h": {
+      "sha256": "9efe7ee3c940ff96d46f936ad95e9cc52b879ee8c4b5c264cb8f42e1cf1ce1bf"
+    },
+    "include/PR/gbi.h": {
+      "sha256": "ad39072d08b353a2aba12f9b9bcc11d7a717600507ca790f72f963fa3455799f"
+    },
+    "include/PR/gu.h": {
+      "sha256": "e7f6772ba99ae14bf4b456121a92173bcef1cd168cc76a9d59e25849fdaacf7f"
+    },
+    "include/PR/libaudio.h": {
+      "sha256": "558af8497f9d744634592da0b0d69dd848971f5956a39526061ccb3f85411fad",
+      "updated_sha256": "560265bbd671498b1bdf4f9fee29736d9d5d5b87165c7819e3daede7371786be",
+      "edits": [
+        {
+          "line": 645,
+          "remove": 0,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)",
+            "    /* 0x34 */ s32 retries;",
+            "    /* 0x38 */ s16 volume;",
+            "    /* 0x3A */ s16 envVolume;",
+            "    /* 0x3C */ ALMicroTime envEnd;",
+            "    /* 0x40 */ u8 priority;",
+            "    /* 0x41 */ ALPan pan;",
+            "    /* 0x42 */ u8 fxmix;",
+            "#else"
+          ]
+        },
+        {
+          "line": 651,
+          "remove": 0,
+          "insert": [
+            "#endif"
+          ]
+        },
+        {
+          "line": 686,
+          "remove": 1,
+          "insert": [
+            "    /* Retail n_alEvtqNew clears halfwords at 0x10, 0x14 and 0x12 in all three regions. */",
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        }
+      ]
+    },
+    "include/PR/mbi.h": {
+      "sha256": "8a0b32eb3cc7844a38b1b3ed1b160036b203efac0dc3c0275c53354423e40960"
+    },
+    "include/PR/n_libaudio.h": {
+      "sha256": "726d478358c0ea6902f029f89a162690df8fad7b43b9cb4548f4397c08c61b84"
+    },
+    "include/PR/os.h": {
+      "sha256": "c3b5b763e9dc9e5036f6bb3f575f028bb7bb18bead64fbec0e8ef1b65fae5255"
+    },
+    "include/PR/os_ai.h": {
+      "sha256": "933e7fe35c87702a2137b9c575022e18bd72e6ce11d8a44035a7ffbddf71aeb6"
+    },
+    "include/PR/os_cache.h": {
+      "sha256": "a9455e20523c6915f26c05d5d399763f1e051c01eac85c10911b7b3a65c0d5c9"
+    },
+    "include/PR/os_cont.h": {
+      "sha256": "2b95c331e2fe26f6cdfab7785af05b615a0f4ef3fa825799dca42b8f91a7c178"
+    },
+    "include/PR/os_convert.h": {
+      "sha256": "6d98f19765d055a7857398cc6d7bd7a2ac2e93a4a858f1c27aa22361e4f892f1"
+    },
+    "include/PR/os_debug.h": {
+      "sha256": "260815777abca616a9783db7a57cd94881586c84ef0adcce26516ba50476a523"
+    },
+    "include/PR/os_eeprom.h": {
+      "sha256": "f1f0f50895c4505c3420674504b7868ff85fe08df42433389deeb407e68c5163"
+    },
+    "include/PR/os_error.h": {
+      "sha256": "eae3744bf9ee921d089714e81590226b56fca5ca2f0ef866532eb788e829b120"
+    },
+    "include/PR/os_exception.h": {
+      "sha256": "bd9ea719bc4dc4c6b702e4f8726ff5db18bd28f9684bec93b004227f683097f7"
+    },
+    "include/PR/os_flash.h": {
+      "sha256": "64ea3563010568ad8048bacafef88029f3b6279ab77ed1f9d775d4d46155af98"
+    },
+    "include/PR/os_gbpak.h": {
+      "sha256": "c13616c011c214aef601f6249ae12465dcb8a6edfe68df27aaf6d086e09bbc8f"
+    },
+    "include/PR/os_gio.h": {
+      "sha256": "c0197b2afd220c07028a972ca0d5903af3064d48d8657935e3c57fc9a55f3b92"
+    },
+    "include/PR/os_internal.h": {
+      "sha256": "5e761ddf9971c0881410cdd87e02dfc2822dcd2cf6d31b2ebd0c8e0e87e55e3a"
+    },
+    "include/PR/os_internal_debug.h": {
+      "sha256": "3e4f1baa87602ad77163c15990625e1fd3b9ae6cffcaabb3424dafec6d638bd0"
+    },
+    "include/PR/os_internal_error.h": {
+      "sha256": "ab7537aef80c392dcf0010bde8078f1b5d1973740bc6d51e1f4df3d757e28356"
+    },
+    "include/PR/os_internal_flash.h": {
+      "sha256": "d6a7580b3afae0ca7c8dfd09ec7ed1114348a5225e7cece991e68a55ee89a0ec"
+    },
+    "include/PR/os_internal_gio.h": {
+      "sha256": "032d50b58fd0f3d8831430a7125cd039efd1f56affdd8cbeb8777ab464ecba15"
+    },
+    "include/PR/os_internal_host.h": {
+      "sha256": "83dda0b09da200ab1be91aeda90c2d0f52b7a282979391e05a9f4feeff1fffd1"
+    },
+    "include/PR/os_internal_reg.h": {
+      "sha256": "dde409666c4d9319e29a08f36be9156670b947ab3a50eed349ff9e9840d3846b"
+    },
+    "include/PR/os_internal_rsp.h": {
+      "sha256": "77f2c0f58ebe5384970a553cabf850841a679e97dbd049926d13b0cb29f18c58"
+    },
+    "include/PR/os_internal_si.h": {
+      "sha256": "2d88a8388c9211646c446bcd936606b038f80f53c10b9674f48ad6f6dede5acc"
+    },
+    "include/PR/os_internal_thread.h": {
+      "sha256": "f7700e0bd2c22fb6716d656435b7431c6701cbfd518f2908d13845d11be5ddd9"
+    },
+    "include/PR/os_internal_tlb.h": {
+      "sha256": "e67bca1ce07a917679abb4094b087ee70bd01399576fe9d7c4e85c82f642ccf8"
+    },
+    "include/PR/os_libc.h": {
+      "sha256": "ad1cc85b23566bde17ed1d246fd7901e7ecb5df06a47042ecffce71299800966"
+    },
+    "include/PR/os_message.h": {
+      "sha256": "153e099d48bc1b15faf60eec47d7cedefeab2a9a53350ea56e688298992e1808"
+    },
+    "include/PR/os_pfs.h": {
+      "sha256": "7c25656a964161b4f0b673db46fc04e97f6cc05a58313d84270d3293c7e7eb55"
+    },
+    "include/PR/os_pi.h": {
+      "sha256": "81118945972f58ea944ef37a373e43602f295095e1323cf5703a10092ac04d8c"
+    },
+    "include/PR/os_rdp.h": {
+      "sha256": "a85b9def6f64bf25e6aeb064e1f2626f7b2d4d0ef0821d21844a9eefb19f6e21"
+    },
+    "include/PR/os_reg.h": {
+      "sha256": "2a14f15494cf3754f1fe0149a8c8cab4806e843f3be6a30ad0c726443edef52d"
+    },
+    "include/PR/os_rsp.h": {
+      "sha256": "ede13674c9af25912778dd077c3dd709929d43fcb9f135f6465553d0f9e8fa26"
+    },
+    "include/PR/os_si.h": {
+      "sha256": "ffd228b5b0e450efcf1756d778d701be958cce724d1912792c31b3cac26f74b9"
+    },
+    "include/PR/os_system.h": {
+      "sha256": "23819e8716871b21ecd551fd60542beaf4461598cd14ee66a397ebba41380dc2"
+    },
+    "include/PR/os_thread.h": {
+      "sha256": "b20409b6441549f5d01a58fb14d2f676461bdb215b01cb7ffe5288b948b97ca1"
+    },
+    "include/PR/os_time.h": {
+      "sha256": "21bd983fa7b11daa6a06c053b5e9cd7c08420dd20657c4fd61be434389af3342"
+    },
+    "include/PR/os_tlb.h": {
+      "sha256": "9bbb49127e7e2600f6dcceffe4a1d38f31d463327cfa384ce930ddfa63223893"
+    },
+    "include/PR/os_version.h": {
+      "sha256": "2c9cd06141806f935d6cdbdd432ec963aa3f4a96b0ad000163e41264612a5e90"
+    },
+    "include/PR/os_vi.h": {
+      "sha256": "f59a0d52ab0e2bc2ca0b8226bc9b9c1e58d3a9eb8df8c4e6d45aaa6ac51fb2b6"
+    },
+    "include/PR/os_voice.h": {
+      "sha256": "c0fb2f6f8eb68a6608a2401f6a2f4a38d1c65b5d1ae944d0b5999502a9cc432f"
+    },
+    "include/PR/ramrom.h": {
+      "sha256": "fa009dd8676f0af0ed0f0339dfe6ac2f67ad1a1b8675bdff42f71b937608a370"
+    },
+    "include/PR/rcp.h": {
+      "sha256": "5666d224584991da994ef5b78ff54445916dada88646dbff6d183b3f85cad276"
+    },
+    "include/PR/rdb.h": {
+      "sha256": "ce4b388d5bf24b869eaee1919fd81a0655006b2327a6f521d954cfc0e546dfeb"
+    },
+    "include/PR/region.h": {
+      "sha256": "d1f523d36ab27f28eea0ffa0d87875661c14844d12c9bf0142932aa38af5869f"
+    },
+    "include/PR/rmon.h": {
+      "sha256": "b646e7e7febea89d9bfed1c1b58ebbe40a7d5378ccb50a1063cc1de5e8d3d07a"
+    },
+    "include/PR/sched.h": {
+      "sha256": "83e4ffed4dbe8b1343047576d2a147c509bc6d6f8f47f19867886a3ef36c8cf9",
+      "updated_sha256": "8b174bc6fb3343144fd4e74743a3b9f92690e73b175d83c596ab05ca1371053a",
+      "edits": [
+        {
+          "line": 140,
+          "remove": 1,
+          "insert": [
+            "void            scYieldForAudioOrSchedule(OSSched *sc);"
+          ]
+        },
+        {
+          "line": 147,
+          "remove": 2,
+          "insert": []
+        },
+        {
+          "line": 150,
+          "remove": 5,
+          "insert": [
+            "void osScPrintTaskInfo(OSScTask *task);",
+            "Gfx *scLocateGfxCrash(OSSched *sc, char **retPrevFile, s32 *retPrevLine, Gfx **retPrevGfx,",
+            "    char **retNextFile, s32 *retNextLine, Gfx **retNextGfx);",
+            "Gfx *scFindHangingGfxCommand(OSSched *, s32, Gfx *, OSMesgQueue *, Gfx *);"
+          ]
+        }
+      ]
+    },
+    "include/PR/sp.h": {
+      "sha256": "6d4dd33330efa090dcf438a5a05b82a8fa54e94db78bc7c8f4d32f16a638de18"
+    },
+    "include/PR/sptask.h": {
+      "sha256": "3f8a3acf3b46e5af1fcf756b85515cf70a95e4b91b9dd0ed9584bce0b62043de"
+    },
+    "include/PR/ucode.h": {
+      "sha256": "50201220d2f811d64e5e11611ec835f0c3bf1a79c3045a2dc40f7e46012765a4"
+    },
+    "include/PR/ultraerror.h": {
+      "sha256": "a6b2ce4f9e98e8feccdc5abd43d6de13c3afb7a00d3126ad83ff5d161b02d229"
+    },
+    "include/PR/ultralog.h": {
+      "sha256": "52564b52560297920881f56e81894cfd9d9ed22b4cba1f9298eb1e10b1cda449"
+    },
+    "include/PR/ultratypes.h": {
+      "sha256": "e25fc6df3953acbab2234ece2218ec74080cdc3e673ce1ec5896d4ce921bb4de"
+    },
+    "include/PRinternal/controller.h": {
+      "sha256": "7dfce9f65447eca986e2c6f84683c9bd9a39a3902a34a4427b7f2cf04d048626"
+    },
+    "include/PRinternal/dbgdefs.h": {
+      "sha256": "6167cbafc0f45bc61c288f78afef5b92626353e13b32779ba9bfffa2010a31d1"
+    },
+    "include/PRinternal/dbgproto.h": {
+      "sha256": "240117180b6a0590beb1f6c3b9adfb79ec00c2a2dcc2af4b13081628816ae8a6"
+    },
+    "include/PRinternal/macros.h": {
+      "sha256": "a8931d15afa699dafd26f6a0be1b20995c223952bb10cb7845ea6e3ca62da794"
+    },
+    "include/PRinternal/osint.h": {
+      "sha256": "2bc16401c8f6ba8af5cd815942e9fd203910c844839bab7030450275de5574fe"
+    },
+    "include/PRinternal/piint.h": {
+      "sha256": "def8c3120c0225fb74263091446917c5ac4301c0a6d857ecf8e4d1602adc81f0"
+    },
+    "include/PRinternal/rmonint.h": {
+      "sha256": "e03eaf6c39d49242602c7ec59663f7b62184b840252325201cde7170e22d5ebb"
+    },
+    "include/PRinternal/siint.h": {
+      "sha256": "9f0c99c8652d36023162bfd8722dbb5117ca03f6b97d958af81b883f7a12de87"
+    },
+    "include/PRinternal/viint.h": {
+      "sha256": "01d5b5aae3490513df0ab305d66778ad84b854eb1cae38a47100eda784236560"
+    },
+    "include/libc/assert.h": {
+      "sha256": "3dd4f776c27c3a0b36cce2297f3ce06dc068c62815b550a38fdd8535a6576ad3"
+    },
+    "include/libc/math.h": {
+      "sha256": "596f8e0428e2714cc9c7132a1ebe43aa6b836d1708b607d7cd31fb3634335d80"
+    },
+    "include/libc/stdarg.h": {
+      "sha256": "759498a7844671810843e0715215b1ddb3b402d2465e96aa19b65494d71ac2b4"
+    },
+    "include/libc/stdio.h": {
+      "sha256": "060f3f7b91cde2ab969d3d04b40ed57ff2b61167ece52309b64f4c6ab9ebfae1"
+    },
+    "include/libc/stdlib.h": {
+      "sha256": "1a29fccb7c0c43145c4381c6f3dea4ab192471fe983736ec758353a3788aec25"
+    },
+    "include/libc/string.h": {
+      "sha256": "85201d943a0af1126c522d1a94a4296244aa05232f386d8edb4befd8fc693713"
+    },
+    "include/libultra_internal.h": {
+      "sha256": "8e5c44f241b9ac12e8538a365335173cb611b11849c9529de225b02549b932e0"
+    },
+    "include/mips.h": {
+      "sha256": "f6bbcff83b0605ce196d4a2849c19b877f71170443013a0d5855be93c3c68671"
+    },
+    "include/sys/asm.h": {
+      "sha256": "0e5e5e1562fb488b49b92dcccba09e94462ba6a545a6887656b03b7ccdc13cd0"
+    },
+    "include/sys/regdef.h": {
+      "sha256": "69af9e251c38c0f347d56673bca52496937a12ef3739c8a99080fd18215dbb40"
+    },
+    "include/ultra64.h": {
+      "sha256": "fe28baad1de126505d60178f012210e460b45f3d947ab8a7bb52532a53af3def"
+    },
+    "libultra/src/debug/kdebugserver.c": {
+      "sha256": "330835044ef687df0e8b5ab0a3e23ad3aae240604593480b08a2e16ce4ec3d6a"
+    },
+    "libultra/src/flash/flashallerase.c": {
+      "sha256": "73cea7736de08744970d803a34567e8d992731f140e7d9cb959745019d18db0a"
+    },
+    "libultra/src/flash/flashinit.c": {
+      "sha256": "f54e3b99530dd6d699deeb393a7df466f8ebbaae91d8a52d57176902375c6db1"
+    },
+    "libultra/src/flash/flashreadarray.c": {
+      "sha256": "1defbb3a07d359903fd4d3af5826bfcbb1b95ffab231c596fbb45acc58992f13"
+    },
+    "libultra/src/flash/flashreadid.c": {
+      "sha256": "38c8da0c85cad99e589c7abb6097c01babedb6285cc1834e10a77d4888738e68"
+    },
+    "libultra/src/flash/flashreadstatus.c": {
+      "sha256": "76ecbd3fe78ce3e17838807dc5a2e69a3f8bd3ae5e416a6ecc4ab1d629e9c357"
+    },
+    "libultra/src/flash/flashreinit.c": {
+      "sha256": "ed4ccc24cdb49db22e039f3b8b225c1b31a3c91a5a4b36da4d7e16776cf173a1"
+    },
+    "libultra/src/flash/flashsectorerase.c": {
+      "sha256": "200e8f789378c24f67849627f2ccb03caacc34bdfccaffa99ea9f88060cc3e72"
+    },
+    "libultra/src/gu/guint.h": {
+      "sha256": "9ce18160a62e53bbb69f44eed00af6d0d51e4fd54d6b1c783de772693ac39c28"
+    },
+    "libultra/src/gu/libm_vals.s": {
+      "sha256": "6704d61a14621f9bb499fb525d1494ba61536f31201fc456ed88196e308c056c"
+    },
+    "libultra/src/gu/perspective.c": {
+      "sha256": "a1ce26848ba0b2f8782ba1a74c945244ff5a83245cd3995f74165f6e14b77fcf"
+    },
+    "libultra/src/gu/sinf.c": {
+      "sha256": "bfdf8d17facc510edfc46dab2e9dd607cebbb462317de4d74a1e568e579645f2"
+    },
+    "libultra/src/io/ai.c": {
+      "sha256": "93edff171323a2caad99712f83def88edef0520e22bb2332268334674e83f8ca"
+    },
+    "libultra/src/io/aigetlen.c": {
+      "sha256": "31043f773920302d5cdd00f21e9a668898306c3b48e1ca81ab77cdb3f004de51"
+    },
+    "libultra/src/io/aisetfreq.c": {
+      "sha256": "70c971b814c372a99311444b456ffb8a9d46f9769ec1516769285fcc02d87833"
+    },
+    "libultra/src/io/aisetnextbuf.c": {
+      "sha256": "fd04bcd0c872b966df1dcefe9cd07d975f02457b847e1263ee7c786126c267d2"
+    },
+    "libultra/src/io/cartrominit.c": {
+      "sha256": "6a1dd76512ee9f587cae255e23a0305763a85c7a9b4fe4482b7a85a3e65ebd4b"
+    },
+    "libultra/src/io/contpfs.c": {
+      "sha256": "a35869c90552b1793380ccaeac3a6f16696bd7eedc2f9f9ed661656641db6a9e"
+    },
+    "libultra/src/io/contramread.c": {
+      "sha256": "cef65b48153251638e60b3e1aee9cfd95502f2ec51fdfb8ff250b4f09b1b99aa"
+    },
+    "libultra/src/io/contramwrite.c": {
+      "sha256": "f8e8dffba71fa5c3ef8b8145a771026c754986cb12bb46c0e1e7130c5a85d13d"
+    },
+    "libultra/src/io/contreaddata.c": {
+      "sha256": "433e4b56731cba6f2a0efb1d783f6625e3487caaffcf8c6ebf79cddf73532d91"
+    },
+    "libultra/src/io/controller.c": {
+      "sha256": "148611bb3133e799ff22b9bb089e0928eb1999170489901d56dceed5bbe12eb9"
+    },
+    "libultra/src/io/crc.c": {
+      "sha256": "935f42a31f8412f20a9d311a08a47561f3bbae9cae89a4fc3c0d69306fd65be0"
+    },
+    "libultra/src/io/devmgr.c": {
+      "sha256": "fb071a4b0819775fb96bd05212562680e67c89764c74e9d63f69b6eb500b5dbc"
+    },
+    "libultra/src/io/dp.c": {
+      "sha256": "770a517680da3038ec51eab461d326b4731b45fe65fabbdab341d7c8ef76a436"
+    },
+    "libultra/src/io/dpsetnextbuf.c": {
+      "sha256": "df58fb0ed041dcd13d68c8c42a997850b6a288bffedbf706fa1122080a5b25bc"
+    },
+    "libultra/src/io/dpsetstat.c": {
+      "sha256": "b774645df2b0bebccaa16113166a2b706085e33f5c1c03bf8177b212bc943024"
+    },
+    "libultra/src/io/epidma.c": {
+      "sha256": "766784be338adf849c60ffb47ab2c3f232cc52b11f3e3aa94db139182e71797d"
+    },
+    "libultra/src/io/epilinkhandle.c": {
+      "sha256": "379f20924f1318db4b111c355e38f26c332d0ad1e86e54e103356a0667180b0c"
+    },
+    "libultra/src/io/epirawdma.c": {
+      "sha256": "cc05a19cc8bf1e5fdd58e8e426b500f2eac244901e362bcec0b40ea546265a0b"
+    },
+    "libultra/src/io/epirawread.c": {
+      "sha256": "41e63d68a65875ea6d49b2c665d5184afb93e97544fb0296f05f6d04bc11dd4d"
+    },
+    "libultra/src/io/epirawwrite.c": {
+      "sha256": "19f70dcf7e95d3425852aab651d37e75b89e6699836d345bd9ee0046d72d4a38"
+    },
+    "libultra/src/io/epiread.c": {
+      "sha256": "e6565aaad974156c93a2edf9e7701c56d9453ec6b7c95f1130e36a2f2f216721"
+    },
+    "libultra/src/io/epiwrite.c": {
+      "sha256": "aa256a3ea50729b10ced033938a8618d5c794887cf13fb278193e225634ca5b7"
+    },
+    "libultra/src/io/leointerrupt.c": {
+      "sha256": "ffd8623ecbafcc60452d5b657fa15cfcefb16d00f9f95ad6dc73fe2ab8ceeeaa"
+    },
+    "libultra/src/io/motor.c": {
+      "sha256": "62d48e49fbe8f3a8a7ac64a4a4eee51bf497106737275eee467f8a16b8b42519"
+    },
+    "libultra/src/io/pfsallocatefile.c": {
+      "sha256": "6e88577799aaee7f20d4a1972053c15a4b35126b1dac66cd76686fbe589e8a0a"
+    },
+    "libultra/src/io/pfschecker.c": {
+      "sha256": "a8076f54d3979460e673205984fc95f45afcc520c3c82b039142badf4e1433fe"
+    },
+    "libultra/src/io/pfsdeletefile.c": {
+      "sha256": "2bf4780f8be3c5cf5becea3ac7212c618361e89b5273a553c16b97446bfa51d3"
+    },
+    "libultra/src/io/pfsfilestate.c": {
+      "sha256": "0cf59f7108cab161643fe316f5594756e03c9047bb095cc6556a51282d20dbaa"
+    },
+    "libultra/src/io/pfsfreeblocks.c": {
+      "sha256": "48d1c5609a73ea2da5d0346c27875bea52e6366b4825da2a8ca36082782e9e00"
+    },
+    "libultra/src/io/pfsgetstatus.c": {
+      "sha256": "72c9bcf62a10dedf13df7e2f8a086e1ca2704daead7feee5aa0bcaa81ad9612f"
+    },
+    "libultra/src/io/pfsinit.c": {
+      "sha256": "8f3782eec34679b7dff0d1b03e9991127216f513ddf7978068ef8853de399598"
+    },
+    "libultra/src/io/pfsisplug.c": {
+      "sha256": "5ef99619de27334d22160b01a4eb3f840a111cd2bddbfd1eb2a72352b9392ddc"
+    },
+    "libultra/src/io/pfsnumfiles.c": {
+      "sha256": "5b7e0ffa78a9f707d01380b14cec21488ec38d015b74bc6d639bb56cab9e28f7"
+    },
+    "libultra/src/io/pfsreadwritefile.c": {
+      "sha256": "3a4613556632ea9ab3f7fdd7d57edab410393cd8b33b8cf9d94053d694572df6"
+    },
+    "libultra/src/io/pfsreformat.c": {
+      "sha256": "436c85d255d25045fe4760900cdb83589827aae06496c7acd3264f3ba58cbe63"
+    },
+    "libultra/src/io/pfssearchfile.c": {
+      "sha256": "9300ad589bf041d3add7d62522346f79e7784315bbcfc5eec62905a5479a3e76"
+    },
+    "libultra/src/io/pfsselectbank.c": {
+      "sha256": "e98534ba738efb21a029f05e8fb128d4188faceeab0ce6c490a0556df1692dfc"
+    },
+    "libultra/src/io/piacs.c": {
+      "sha256": "658c5cdf99d8a7cda49eb1a6f3c4990115d8486260e1db7df0afd79a2bae91e8"
+    },
+    "libultra/src/io/pidma.c": {
+      "sha256": "5b278b009c44bb75ebbf6dfed39e23838c5bf34f16c87cabdfa9220ca0434f9d"
+    },
+    "libultra/src/io/pigetcmdq.c": {
+      "sha256": "6542e4c317a6b13d22a8f51d72a9c43d6e7c5ca4b3c3c3f55f40d662a5fa5edd"
+    },
+    "libultra/src/io/pimgr.c": {
+      "sha256": "283bfe96d04802a8f5191548d6dcfc847b21afbea4573576b28505c92d8921d5"
+    },
+    "libultra/src/io/pirawdma.c": {
+      "sha256": "a7c4761d2983028bf0c8daf4e268e3f8b72bc06091a1eb3b4c82ee950a899881"
+    },
+    "libultra/src/io/si.c": {
+      "sha256": "e8b3b9cb2149268c6927ec1134cc4ae955a4921f5d8ff3b609b13195b3d4bd12"
+    },
+    "libultra/src/io/siacs.c": {
+      "sha256": "c4edfc35ec6e012b84d4bf6215f7b701acabaee942ba7691c45833db987be4b6"
+    },
+    "libultra/src/io/sirawdma.c": {
+      "sha256": "4848283fa43c15bbeb568f8256dc443f8c118425fe896d2fcdc28d4399b4bd3a"
+    },
+    "libultra/src/io/sirawread.c": {
+      "sha256": "bcac288b80c10d12a17f9e4a9403bfee8e93ac5f04b71a261e7c713427f34baf"
+    },
+    "libultra/src/io/sirawwrite.c": {
+      "sha256": "c27c11f717b2b2fb5233b73fa74566bfc31212e6bd54e9817eb447bc95e43b55"
+    },
+    "libultra/src/io/sp.c": {
+      "sha256": "c9fc21b86f234d90c7a9628b30e029c2220e079ee79123178976222f0f2878dc"
+    },
+    "libultra/src/io/spgetstat.c": {
+      "sha256": "311e9eeb0b3286d36dc31463fc02dbdc0fd3c22a092cf6f80f010d39a098f3f3"
+    },
+    "libultra/src/io/sprawdma.c": {
+      "sha256": "464f4047a544a2352743568e3d04d20122b3bed6ce0538fb0e7ef03db76f2648"
+    },
+    "libultra/src/io/spsetpc.c": {
+      "sha256": "201b8fb1c867d8141d27d9fc960a77a77b532266e6d93bfe79ef495b4705de94"
+    },
+    "libultra/src/io/spsetstat.c": {
+      "sha256": "1d4111413807152405a36fcc927f1ec87d6c2470e7e89d7bf0f92b88c003a834"
+    },
+    "libultra/src/io/sptask.c": {
+      "sha256": "8417087064ec98b8b653517b809dfb2504a24fb45a5ece4b8b12a28530aff499"
+    },
+    "libultra/src/io/sptaskyield.c": {
+      "sha256": "76dcc4157883ef5ef6827696be014e58042528bdf4c711fc54566794b6ff4cca"
+    },
+    "libultra/src/io/sptaskyielded.c": {
+      "sha256": "2040938798842659cbc9e442f4c8b988492c5e0849a4b3b63ed71cfbae43081b"
+    },
+    "libultra/src/io/vi.c": {
+      "sha256": "3a54022ccb8b96c8ef5273c23fd7e09971d76fedebfc7861968fc9532ca8af86"
+    },
+    "libultra/src/io/viblack.c": {
+      "sha256": "8afdf1a80d26cb576e721b6a508a2a515bf27ec7e804ac5a5e30ab7f36800010"
+    },
+    "libultra/src/io/vigetcurrcontext.c": {
+      "sha256": "056b17cef255e86ef010bed82d1c66eb63f7d0888bdbda765008d6b6d0ad29e0"
+    },
+    "libultra/src/io/vigetcurrframebuf.c": {
+      "sha256": "f4f061d11be141c45340e13074ce5e5f9cbf1e1e4dc8e3244890965ebd21b8f3"
+    },
+    "libultra/src/io/vigetnextframebuf.c": {
+      "sha256": "dce48d87b49dc10b386f81040267af1417b889a4c0f6a1983a1bd3e60961aa33"
+    },
+    "libultra/src/io/vimgr.c": {
+      "sha256": "0c3787126e17688262ce734b1bb4b5f7fae9e086d6b381e8ca165becad04c5d6"
+    },
+    "libultra/src/io/visetevent.c": {
+      "sha256": "bf404f5f12e82994f2dd2ea5bff8e09ba84187a448fec60eaa31037e355d9383"
+    },
+    "libultra/src/io/visetmode.c": {
+      "sha256": "2e537647514187dadae16f691afcbe9097c04b5f53e4f708b9f0d56bef0383af"
+    },
+    "libultra/src/io/visetspecial.c": {
+      "sha256": "f7a809bbce88cff70f702b42564469dcb10524b9691d3fe396b57135dace17b7"
+    },
+    "libultra/src/io/viswapbuf.c": {
+      "sha256": "b47f45e39e7bda4bc73600384b888b3e80bad41afa78993227a65ca18951dd6d"
+    },
+    "libultra/src/io/viswapcontext.c": {
+      "sha256": "b22372a62fba097575de9839d128fe07d6da8abb840835e9203c47c91537862a"
+    },
+    "libultra/src/io/vitbl.c": {
+      "sha256": "a8761dd0c4ce90100b3e78c313e423fb72f3862a450f82865e3e539c5c6e0c67"
+    },
+    "libultra/src/libc/bcmp.s": {
+      "sha256": "52ea8db4b2523e93adb3abb3f001166248f5006d400521ef0f4e73e2afc13723"
+    },
+    "libultra/src/libc/bcopy.s": {
+      "sha256": "924368801b4e8669f84691538bf1f35f67825412d13a1b0234fe91a06152de2c"
+    },
+    "libultra/src/libc/bzero.s": {
+      "sha256": "95714b8fddcdd0c30f1c709edbe1609b1cc176ed47d702fdd6af6b9fab4c4e6a"
+    },
+    "libultra/src/libc/ldiv.c": {
+      "sha256": "e392f67923031f5572e589d5b1179389a2dc13bb0ef506350aa856a20e5071ae"
+    },
+    "libultra/src/libc/ll.c": {
+      "sha256": "11a550c2b35172242a0479e3328bfee24a4befeb287980e2470f77b6134cfd54"
+    },
+    "libultra/src/libc/llcvt.c": {
+      "sha256": "d7999e5979aa12bb5e6eeda999e8ecc1a291c975d475e654f3e60847b2f63593"
+    },
+    "libultra/src/libc/string.c": {
+      "sha256": "cb9d1ae66cfe375b1338160f48139f26fe0c1debe5b10b822e7cab204fa94867"
+    },
+    "libultra/src/libc/syncprintf.c": {
+      "sha256": "f69a302e3e3afce395d2b8c28c8a2bcc7b1e6a7cee71a258a601f57eb990afd6"
+    },
+    "libultra/src/libc/xldtob.c": {
+      "sha256": "f27e7ebd742a9cda2ed9969b8faa77c14c8878ad04fa161119a8c641452ac9ff"
+    },
+    "libultra/src/libc/xlitob.c": {
+      "sha256": "889afa633896fa2f78ddd9cfc000b346c281fbaa01f861ba410d11d26d32efda"
+    },
+    "libultra/src/libc/xprintf.c": {
+      "sha256": "55873a80fe5b420a44ddd28dc1bcf92b217cd9801616ac3005abf8c48a2c7b95"
+    },
+    "libultra/src/libc/xstdio.h": {
+      "sha256": "84f64c6153ac118b6c22161da1e1c2e010612a8369b4ecce6a2ecb8a6ac8140d"
+    },
+    "libultra/src/naudio/alsurround.c": {
+      "sha256": "64297e3691a869d271faf818d925c032c60e9d530c38e7b3979d23ec1e47c894"
+    },
+    "libultra/src/naudio/cents2ratio.c": {
+      "sha256": "13f5d5c3e4815226f33fe8a9031a5774a70f4a122b979a2eb2f70127ccf179ec"
+    },
+    "libultra/src/naudio/cseq.h": {
+      "sha256": "1f9ed7129b39a31dacac7dba9d5b17f3ecf18d2596d5d47d5639ee792f2d36d0"
+    },
+    "libultra/src/naudio/n_abi.h": {
+      "sha256": "d76d19c92a411406d5313a22886fe412db43df1f3af411a6739d4e9add89c61d"
+    },
+    "libultra/src/naudio/n_alcspchan.c": {
+      "sha256": "a7f4efa67bd7a1d257ed43c7315137f359fe2c5d08f2dd9fe7e996138544c84b"
+    },
+    "libultra/src/naudio/n_alsynsetdistort.c": {
+      "sha256": "be3f59556c426e7d2d257a073df346850f50ab36714d28c9174df246f9b3978d"
+    },
+    "libultra/src/naudio/n_alsynsetlpffreq.c": {
+      "sha256": "d797c1bfd3c3f9101107ba95151f7b39afd96559f869d08781eaf965ebb2c8e4"
+    },
+    "libultra/src/naudio/n_alsynsetlpfgain.c": {
+      "sha256": "655051b8a2b14e42f351dbf48a0a5c7fe09fef0e698fa8a4dccb1f8fc25eb26e"
+    },
+    "libultra/src/naudio/n_auxbus.c": {
+      "sha256": "4dd018cf08d5d04a4649f8b62741f8ae660bb7891922ee673a0773696187d255"
+    },
+    "libultra/src/naudio/n_cseq.c": {
+      "sha256": "9d462064937cfc555a46cc38c7a2d56ac1784dadbb8e8407655a3e955e45b4ec"
+    },
+    "libultra/src/naudio/n_cseqp.h": {
+      "sha256": "0eb6099491edbaef83ccb9c116a12c295ab96afcfffeb1d902d3b54e09d6fdae"
+    },
+    "libultra/src/naudio/n_cspgetstate.c": {
+      "sha256": "772e8893e4c369d9e41323e1e5b3ada340170c7f3da6d08c382062f1ca83ff80"
+    },
+    "libultra/src/naudio/n_cspgettempo.c": {
+      "sha256": "46b7d9cb7dd08c774ff92367b0a1703ca2ad54f754e1cb5ebc542ae940244b58"
+    },
+    "libultra/src/naudio/n_csplayer.c": {
+      "sha256": "c482b3b6da923d7c71031fdbfd07f7b4b70e872a2b74882c8eba35524c832a76",
+      "updated_sha256": "b3d5693cdcc3f7155a186d986cdf516064480c7fe4d1ce949ed2952bd9c388bb",
+      "edits": [
+        {
+          "line": 1124,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 1172,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 1182,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "rename": "func_800872E8_87EE8",
+          "to": "n_alCSPUpdateChlLpf"
+        }
+      ]
+    },
+    "libultra/src/naudio/n_cspmessage.c": {
+      "sha256": "5880a2c50024d79427edf372a11fb18d567f10be70d56d3b690fb310e1d730e8"
+    },
+    "libultra/src/naudio/n_cspplay.c": {
+      "sha256": "5f5e803c349bfc2e85cd1edf9ebfa1221628e57f10d045617fb9272545221e3c"
+    },
+    "libultra/src/naudio/n_cspsendmidi.c": {
+      "sha256": "575ca0b513cf9403679fe2a9c99633d1f5d54acd8342400ba4bd2cbc17da97a7"
+    },
+    "libultra/src/naudio/n_cspsetchlvol.c": {
+      "sha256": "ab07379a4617eb317a7c04dd6a10dc1ad1aa166d8e153fc633b7a54ca05d83a3"
+    },
+    "libultra/src/naudio/n_cspsetpan.c": {
+      "sha256": "75ee9b71610fa56231c05f75a6fdd29e972264727e36cfc553d9dfe46293bf99"
+    },
+    "libultra/src/naudio/n_cspsetseq.c": {
+      "sha256": "c6c98a16f4fa1df46667060c6266816f85c8a35bceea9f37ad6b466255feb400"
+    },
+    "libultra/src/naudio/n_cspsettempo.c": {
+      "sha256": "750015f9512a2bb9883612ed5d970e94dea952b6c33ed45e30e32ea9fa9e435b"
+    },
+    "libultra/src/naudio/n_cspsetvol.c": {
+      "sha256": "a0c5638222e033088f7fa9794d2d0ab8b2db9b887802854d8120bba30bea9b3f"
+    },
+    "libultra/src/naudio/n_cspstop.c": {
+      "sha256": "58de8d146a6575f00e3d3b381fb879a1ad4d060561c29c9c70a9b8bc0b98feff"
+    },
+    "libultra/src/naudio/n_csq.c": {
+      "sha256": "443bc1e7b5fe1029b613076043ab83197bc1d0f857f02265db78c424f84c99d7"
+    },
+    "libultra/src/naudio/n_drvrNew.c": {
+      "sha256": "379db9f7fd93317fdd8c0d618b2b4a68222357d1177892b03bfe12c0b4a11e1f",
+      "updated_sha256": "b5d6f9345bb3abd8614059aad0e9dbe5ca0253983ce77546cb0885030eccf264",
+      "edits": [
+        {
+          "rename": "func_8008DA00_8E600",
+          "to": "n_alFxCalcLpfCoefs"
+        }
+      ]
+    },
+    "libultra/src/naudio/n_env.c": {
+      "sha256": "a0caee2034357428d2cfc32fcb8706844fab1d85587bea530aadd49c8b285e49"
+    },
+    "libultra/src/naudio/n_event.c": {
+      "sha256": "0d392c45bcb31ec4c14dcfc0054c12995bd31ab9f938cc2eceb92f8654a9982c",
+      "updated_sha256": "1e5133fda54dc1ade9b94ffecbdd0bda574f3d5be395d54ad7da6edb4a3bb513",
+      "edits": [
+        {
+          "line": 29,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 60,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 92,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 106,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 158,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 173,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 242,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        }
+      ]
+    },
+    "libultra/src/naudio/n_load.c": {
+      "sha256": "1aa762ccf5049c1d6b9753b3c0de9c423fa12c363a880fc52704e9b6e4cc16de"
+    },
+    "libultra/src/naudio/n_mainbus.c": {
+      "sha256": "8caa71b06e0e955554418b90b72fd668f101e310e663aa0490db8bbd1144fde2"
+    },
+    "libultra/src/naudio/n_resample.c": {
+      "sha256": "079158c9347abf212369412f9aee05eb8e8912a3f46a10bfe850755853cb0cd4"
+    },
+    "libultra/src/naudio/n_resample2.c": {
+      "sha256": "bb5ff03ccf2bc20e99d381b9854b93f5341f2d3bdcce87b6b809f09398647ec7"
+    },
+    "libultra/src/naudio/n_reverb.c": {
+      "sha256": "e3437765d79c2b87df83a4a603c9da5ad5bba73f050d8c4cacc41327ab84136d"
+    },
+    "libultra/src/naudio/n_save.c": {
+      "sha256": "708ddbe55a85e06dc34dc4857a9fbc81a873d0b19005a0250496a316ec1eb175"
+    },
+    "libultra/src/naudio/n_seqp.h": {
+      "sha256": "24a38669878adf7c9452bb7922d6be143f3de3cd1d539fa531e9b6e5396277f7"
+    },
+    "libultra/src/naudio/n_seqplayer.c": {
+      "sha256": "d4431944f5519bcd8e6af3fb46bb0488ac04b4a8fcce0f1b84dba9f5f7f6bbe8"
+    },
+    "libultra/src/naudio/n_sl.c": {
+      "sha256": "38e0e09f81cf18aa436a3e53f03b3d664344bc05cb33244f9f430ca1fd221a55"
+    },
+    "libultra/src/naudio/n_synaddplayer.c": {
+      "sha256": "762bd5478a8fa66166748a62eedf18beba170d9ebb49eac3f8baeaf2244fc916"
+    },
+    "libultra/src/naudio/n_synallocfx.c": {
+      "sha256": "ee9b3eddb9656ada64c9e5b9dd83c33cb103b48945ee0acd6b04bccb803a326a"
+    },
+    "libultra/src/naudio/n_synallocvoice.c": {
+      "sha256": "155b4d7f3e8e00d1ee3d4ab9e7c139a627f7d4ed8122ca992870b73a77d31519"
+    },
+    "libultra/src/naudio/n_syndelete.c": {
+      "sha256": "5ed91db7f499805e6763a0ff6bcbd6bfa5a7b9f9ae82a870b8fc240205bdc1e8"
+    },
+    "libultra/src/naudio/n_synfreevoice.c": {
+      "sha256": "67b54148db1166c9ba818b5580345da947c9480ee85768d664f38b167a03e473"
+    },
+    "libultra/src/naudio/n_syngetfxref.c": {
+      "sha256": "ade6627e5c5f6ba1d6f14e0a2869addda7ab5519c16ea14fb715a408bd0d12f6"
+    },
+    "libultra/src/naudio/n_synsetfxmix.c": {
+      "sha256": "5478780434845f1179e07bab0d06890b23d364769868a2cd195c689fafc3449d"
+    },
+    "libultra/src/naudio/n_synsetfxparam.c": {
+      "sha256": "ea5cb64ce128db4dfb5bb59caf43c88f1986436ae34c0e56a72fd2fdeb8296fa"
+    },
+    "libultra/src/naudio/n_synsetpan.c": {
+      "sha256": "c90b0e1617cee4457efff310ee7b97a8d01176508ef17edb6527ed404c9de6ab"
+    },
+    "libultra/src/naudio/n_synsetpitch.c": {
+      "sha256": "c7826744248b12cf330a45e438e0c74f03bc16f7a1535658c197f0d4aa6c5a36"
+    },
+    "libultra/src/naudio/n_synsetpriority.c": {
+      "sha256": "685f03fa04c0e37f34c475eb7b04208d9366c0a57028f41fd979fb9bfce5b161"
+    },
+    "libultra/src/naudio/n_synsetvol.c": {
+      "sha256": "f2e2dd8a6f09978d6387d35d086924c7b68d79c302ab804567ad6efbdd7d279e"
+    },
+    "libultra/src/naudio/n_synstartvoiceparam.c": {
+      "sha256": "95da8f16e14142e13755190baee7f53cf81222293c591534e2687e1060d2cbb7"
+    },
+    "libultra/src/naudio/n_synstopvoice.c": {
+      "sha256": "db6746a2186bf237f11b304598df5bac3d430cebc1132fa7b04835331f0cca8a"
+    },
+    "libultra/src/naudio/n_synthInternals.h": {
+      "sha256": "57303ade904fa99d7cadf1d451716b51910a30c95d26822a44f6b596c7345b35"
+    },
+    "libultra/src/naudio/n_synthesizer.c": {
+      "sha256": "9567e60f630177d1604eb6421fa0aaabc63f16d0d20bbd5bb08b2fe568bd8209",
+      "updated_sha256": "2ab94d258580b1b5df246bb35c3edfcf05180ca4758a713c1cf1aa8067ae0610",
+      "edits": [
+        {
+          "line": 226,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 239,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        },
+        {
+          "line": 253,
+          "remove": 1,
+          "insert": [
+            "#if defined(VERSION_us) || defined(VERSION_pal) || defined(VERSION_jpn)"
+          ]
+        }
+      ]
+    },
+    "libultra/src/naudio/sl.c": {
+      "sha256": "ae05ff0036985d40dabb238ee8b0360c5a487df57763ae531dc71951788cd4eb"
+    },
+    "libultra/src/naudio/slHeap.c": {
+      "sha256": "3bfdb2ce997ad60dbb47a253a6b7f85ad48a8a99ff69e3f34c411617b77e778f"
+    },
+    "libultra/src/naudio/synthInternals.h": {
+      "sha256": "4fca0ce71e6ac6d2353699ce454f250b86b2f2e0a0e6ab19be894b03357c2e45"
+    },
+    "libultra/src/os/createmesgqueue.c": {
+      "sha256": "a22ee9bd7b578ae677d9628ab42333751306d49f974cc9dbcb681973f4aaba9a"
+    },
+    "libultra/src/os/createthread.c": {
+      "sha256": "f8382bdf41f3dbc1a71ccc41aa80872f7f13c071b105f7ee0452a3ff7d65e790"
+    },
+    "libultra/src/os/destroythread.c": {
+      "sha256": "eb3c4cf948f87882f16117866c77c29bd5bc0c1691a042ea6f95a8c8ab223da2"
+    },
+    "libultra/src/os/exceptasm.h": {
+      "sha256": "04933cc9ad0c76ee3be6a5c1b70061b29eb4c7441ecec5803d87d75d3da5fff9"
+    },
+    "libultra/src/os/exceptasm.s": {
+      "sha256": "445e0d14b1be17e00d3524b6ee0299adda00c737a3437c6d72af5b1f9cd5d750"
+    },
+    "libultra/src/os/getactivequeue.c": {
+      "sha256": "bb1ccc9c23af79d8b931ee27ca51be272e303ee13c5205adf3687ca34c176b91"
+    },
+    "libultra/src/os/getcause.s": {
+      "sha256": "e9298c2eaae761a8c9efb7f853bab55935a323953d6ce82c233318cc0d7fdb18"
+    },
+    "libultra/src/os/getcount.s": {
+      "sha256": "f9037878087d34aad996abeb795830e2494390c17cd719482183ef95c34063d7"
+    },
+    "libultra/src/os/getsr.s": {
+      "sha256": "ad4696396be0274ca559eed860f72b62caf2a81c3aa17fe8a2e9d6c9ff4f3289"
+    },
+    "libultra/src/os/getthreadpri.c": {
+      "sha256": "c1a543c1f9855d8b2ab3e4699b8debbb2d1d148cbb4f07afed587c64ff77e713"
+    },
+    "libultra/src/os/gettime.c": {
+      "sha256": "a0f1afb8870d5112df37c5935fd9063d0fd19f90cbef5b07f5a7fa58c3c50d15"
+    },
+    "libultra/src/os/initialize.c": {
+      "sha256": "8691ee47c858e8305ccf02ed3de97864aeb8d936b49084595acbc5157e1564d8"
+    },
+    "libultra/src/os/interrupt.s": {
+      "sha256": "1b021e0791519c17d7dbf182b0fc7dc9ff20ecb9ad3386f4940585ac01543a13"
+    },
+    "libultra/src/os/invaldcache.s": {
+      "sha256": "b6877939c38d88fd40cd2648627d17907b0d745ce4a7c3ab597d682af893b808"
+    },
+    "libultra/src/os/invalicache.s": {
+      "sha256": "f947f477d46525a1fa7ce0d3287415146132f311adeb26a794056be42d8c095c"
+    },
+    "libultra/src/os/jammesg.c": {
+      "sha256": "9ce6ec8c0f7604a2446ba8f0273a5e87d549af7f5ca4762d21b5b09440c9e879"
+    },
+    "libultra/src/os/maptlbrdb.s": {
+      "sha256": "7553541375ebf7a4e1b683d4311d096cfaf88ac70cd161eb7629ce368ffed77e"
+    },
+    "libultra/src/os/probetlb.s": {
+      "sha256": "87ad17c1ec1295f9bfde52d5955a38bb2c6aa4a714ca5e8dc29947e9261f2d79"
+    },
+    "libultra/src/os/recvmesg.c": {
+      "sha256": "6bf5e355f840ad618614fde66e780bd7ca3449eaa398c58445259d3196efec0c"
+    },
+    "libultra/src/os/resetglobalintmask.c": {
+      "sha256": "d4b5985f576840455a6c5fc93ef1f5ee16bb5ecb8df5b6c64dfb7ee1294c27e1"
+    },
+    "libultra/src/os/sendmesg.c": {
+      "sha256": "6ab22710804c92064d6f077ffc67e3ff41ba1096919bbeea2d1d3beba7c2327a"
+    },
+    "libultra/src/os/setcompare.s": {
+      "sha256": "e10ced6bfacd287de4d570bbb2247b9c0c08f5c05122344cb9af9dc03866841d"
+    },
+    "libultra/src/os/seteventmesg.c": {
+      "sha256": "897e03810d8b81e52285617879b44bc62da1f68ff866c29c87a58da3901ed09e"
+    },
+    "libultra/src/os/setfpccsr.s": {
+      "sha256": "7484e9ab3555e309d6a9eb347b8918c9893b1c922b13e09df13a8f20d21e3727"
+    },
+    "libultra/src/os/setglobalintmask.c": {
+      "sha256": "85baf4c0f0462cb49e07dc6c9e6651ae5e3d8d22537f648aeec66131792a685f"
+    },
+    "libultra/src/os/setintmask.s": {
+      "sha256": "5c293ff21f8ced2e00d857fa3b00e625b97885cba3596f56fe431c208c0bbb76"
+    },
+    "libultra/src/os/setsr.s": {
+      "sha256": "f610de9653b6e58164b99f9c303bcc6c9fbfd5cbbd2c10f7bb97dfe34aa7b50a"
+    },
+    "libultra/src/os/setthreadpri.c": {
+      "sha256": "ac85f1f82e45ad7870e50097a0c0bfb82982ae7a326f9cf3a048f5529bc0cacc"
+    },
+    "libultra/src/os/settime.c": {
+      "sha256": "186afb642730e257823ae2965e6550b56b6d1fb9dc3b7c0160c84ed6dff9a8ab"
+    },
+    "libultra/src/os/settimer.c": {
+      "sha256": "b5d09bd42c62c21fe8909277b3067e52b911c8abb962c58c5486a0fac54858da"
+    },
+    "libultra/src/os/startthread.c": {
+      "sha256": "78735322769a1d5a6facd5fc443cfdd3f9e798562e0defee4a9a8de7f562ce57"
+    },
+    "libultra/src/os/stopthread.c": {
+      "sha256": "4461b466f21939cd583f6c0d38f154b290105eaf7da70a33fc5ec62b30970bdf"
+    },
+    "libultra/src/os/thread.c": {
+      "sha256": "c195356104347853050f4083fa56a8a626f5dc2008f8cf4a0a2acf733b89826b"
+    },
+    "libultra/src/os/threadasm.h": {
+      "sha256": "94b6a60c6e31ba40245141f6f8bdfe091e4ccecd2af18c607e45b7d9eb3ee6cd"
+    },
+    "libultra/src/os/timerintr.c": {
+      "sha256": "916cc48fad757289146c4f6f004ddd3ddcb66b57c24ecf6ceea7b485483c57d2"
+    },
+    "libultra/src/os/unmaptlball.s": {
+      "sha256": "5830466421fec285b05c2d4a09b3a0e84dd2443f863e601dbf25ea7b97f6e168"
+    },
+    "libultra/src/os/virtualtophysical.c": {
+      "sha256": "8ed671e96d3962776f05bd92fd75b51c33bc96af918950990626d4ed19a8fa52"
+    },
+    "libultra/src/os/writebackdcache.s": {
+      "sha256": "6f4f79f58dd3c72494b9380ab0c571361835d884e4bf34ec5ac3de2799694042"
+    },
+    "libultra/src/os/writebackdcacheall.s": {
+      "sha256": "5cbaf6045c7d1fa16c361c7f5cc203128543bb4395a009c89c136149cf6abc84"
+    },
+    "libultra/src/os/yieldthread.c": {
+      "sha256": "7eafd5d8c2e3dacb9fbd6ca7b0870099a85e27b547c38d802db7c6ed1ae084fe"
+    }
+  }
+}

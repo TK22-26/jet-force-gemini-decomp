@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Use LF so source hashes are stable across Windows and Linux.
+*.s text eol=lf
+*.h text eol=lf
+*.c text eol=lf
+*.inc text eol=lf
+*.py text eol=lf
+Makefile text eol=lf

@@ -1,0 +1,33 @@
+#ifndef _FX_H_
+#define _FX_H_
+
+#include <PR/ultratypes.h>
+#include <PR/gbi.h>
+
+typedef struct UnkScreenStruct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u16 unk4;
+    u16 unk6;
+} UnkScreenStruct;
+
+extern s32 D_800A6784_A7384;
+
+s32 fxFadeOn(void);
+#if defined(VERSION_pal) || defined(VERSION_jpn)
+u32 fxGetFadeFillColour(void);
+#endif
+void fxFreeNightVision(s32); // guess
+void fxClearLevelEffects(void);
+void fxCpuTextureFlush(void);
+s32 setupClearScreen(UnkScreenStruct*);
+void fxInitNightVision(s32);
+
+void fxDrawNightVision(Gfx**);
+void fxSetClipWindow(s32);
+void fxUpdateLevelEffects(s32);
+void fxSPDPRipple(Gfx**, s32, s32, s32, s32, s32);
+
+#endif

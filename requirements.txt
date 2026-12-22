@@ -1,0 +1,5 @@
+splat64[mips]==0.50.0
+spimdisasm==1.42.3
+rabbitizer==1.16.2
+PyYAML==6.0.3
+pyelftools==0.33
